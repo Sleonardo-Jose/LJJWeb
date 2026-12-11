@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sleonardo-jose.github.io/LJJWeb/sitemap.xml
