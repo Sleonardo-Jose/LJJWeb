@@ -1,6 +1,10 @@
 # LJJ Web
 
-> A LJJ Web, da LJJ Corporation, é uma empresa de desenvolvimento web que cria sites profissionais, landing pages, lojas virtuais e sistemas web sob medida, com SEO e suporte técnico. O atendimento e o orçamento são feitos pelo WhatsApp. A equipe é formada por técnicos em informática; o CEO é Leonardo Silva.
+> A LJJ Web, da LJJ Corporation, é uma empresa de desenvolvimento web de São José do Rio Preto - SP, que atende todo o Brasil (remoto) e cria sites profissionais, landing pages, lojas virtuais e sistemas web sob medida, com SEO e suporte técnico. O atendimento e o orçamento são feitos pelo WhatsApp. A equipe é formada por técnicos em informática; o CEO é Leonardo Silva.
+
+## Localização e atendimento
+- Sede: São José do Rio Preto, São Paulo (SP), Brasil
+- Atendimento: todo o Brasil, de forma remota
 
 ## Contato
 - WhatsApp (Maria Fernanda): (17) 99635-6867 (https://wa.me/5517996356867)
@@ -52,6 +56,7 @@ Os valores não ficam públicos: o orçamento é combinado pelo WhatsApp, confor
 - [Site e painel para transportadora (LJJ Express)](https://ljjweb.netlify.app/ljjexpress.html): Exemplo de site de transportadora com área do cliente e painel de ordens, rastreamento e documentos. Ambiente demonstrativo com dados fictícios. Por LJJ Web.
 
 ## Perguntas frequentes
+- Onde fica a LJJ Web e quais regiões ela atende? A LJJ Web é de São José do Rio Preto - SP e atende todo o Brasil, de forma remota: o orçamento, o acompanhamento e a entrega são feitos online, por WhatsApp e e-mail.
 - O que é a LJJ Web? A LJJ Web é uma empresa de desenvolvimento web, da LJJ Corporation, que cria sites profissionais, landing pages, lojas virtuais e sistemas web sob medida. A equipe é formada por técnicos em informática e o CEO é Leonardo Silva.
 - Como criar um site profissional com a LJJ Web? Você conta o que precisa pelo WhatsApp (17) 99635-6867 ou pelo e-mail, escolhe o pacote, paga a entrada e envia textos, logo e fotos. Depois aprovamos o layout, fazemos as revisões do plano, entregamos e publicamos o site.
 - Como funciona o orçamento? Você conta o que precisa pelo WhatsApp ou e-mail, e combinamos o valor conforme o pacote e as necessidades do seu negócio. Os valores não ficam públicos no site.
