@@ -258,3 +258,18 @@ a{color:var(--az)}
   .opcoes span{padding:9px 14px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important;animation:none!important}.js .revelar{opacity:1;transform:none}.faixa{overflow-x:auto}}
+
+/* Toque confortavel (>=44px) em celular e tablet */
+@media (pointer:coarse),(max-width:900px){
+  .pontos{flex-wrap:wrap;gap:4px}
+  .pontos button{width:44px;height:44px}
+  .marca{min-height:44px}
+  .nav-pill a{display:inline-flex;align-items:center;min-height:44px}
+  .rodape a{display:inline-flex;align-items:center;min-height:44px;padding:4px 0}
+  .rodape nav{gap:0 20px}
+  .migalhas a{min-width:44px;justify-content:center}
+  .migalhas a,.ceo figcaption a,.vit-nome a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
+  .link{display:inline-flex;align-items:center;min-height:44px;padding:6px 0}
+  .chips button,.opcoes span,.faq summary{min-height:44px}
+  .faq summary{display:flex;align-items:center}
+}
