@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vitacare, sistema de gestão para clínicas (demonstração) | LJJ Web</title>
+<meta name="description" content="Demonstração de sistema de gestão para clínicas: agenda, pacientes, financeiro, equipe e portal do paciente. Ambiente demonstrativo, dados fictícios.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b1416">
+<style>
+:root{--bg:#0b1416;--pn:#111d20;--pn2:#162629;--bd:#223539;--tx:#e8f3f2;--mut:#8aa5a6;--ac:#2dd4bf;--ac2:#14b8a6;--ok:#34d399;--wa:#fbbf24;font-family:Manrope,"DM Sans","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--tx);min-height:100vh;font-size:15px;line-height:1.5}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+.demo{position:sticky;top:0;z-index:50;background:#fbbf24;color:#2a1d00;text-align:center;font-size:13px;font-weight:700;padding:7px 12px}
+.demo a{text-decoration:underline;margin-left:8px}
+.app{display:grid;grid-template-columns:250px 1fr;min-height:calc(100vh - 34px)}
+.side{background:var(--pn);border-right:1px solid var(--bd);padding:20px 14px;display:flex;flex-direction:column;gap:6px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;padding:0 8px 4px}
+.logo i{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,var(--ac),#0ea5e9);display:grid;place-items:center;color:#042;font-style:normal}
+.clin{font-size:12px;color:var(--mut);padding:0 8px 14px;border-bottom:1px solid var(--bd);margin-bottom:8px}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav button{background:none;border:0;text-align:left;padding:10px 12px;border-radius:10px;color:var(--mut);font-weight:600}
+.nav button:hover{background:var(--pn2);color:var(--tx)}
+.nav button[aria-current=page]{background:rgba(45,212,191,.14);color:var(--ac)}
+.user{margin-top:auto;display:flex;gap:10px;align-items:center;padding:12px 8px;border-top:1px solid var(--bd)}
+.av{width:36px;height:36px;border-radius:50%;background:var(--pn2);border:1px solid var(--ac);display:grid;place-items:center;font-weight:800;color:var(--ac);font-size:13px;flex:none}
+.user small{display:block;color:var(--mut);font-size:12px}
+.main{padding:26px 30px 50px;max-width:1150px;width:100%}
+h1{font-size:26px;margin-bottom:4px}
+.sub{color:var(--mut);margin-bottom:22px}
+h2{font-size:17px;margin-bottom:12px}
+.banner{background:linear-gradient(120deg,#0f766e,#0e7490 60%,#155e75);border-radius:18px;padding:26px 28px;margin-bottom:22px}
+.banner h2{font-size:22px;margin-bottom:6px}
+.banner p{opacity:.85}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:22px}
+.card{background:var(--pn);border:1px solid var(--bd);border-radius:16px;padding:18px}
+.kpi small{color:var(--mut);font-size:13px}
+.kpi b{display:block;font-size:26px;margin-top:4px}
+.kpi span{color:var(--ok);font-size:12px;font-weight:700}
+.cols{display:grid;grid-template-columns:2fr 1fr;gap:14px;margin-bottom:22px}
+.chart{display:flex;align-items:flex-end;gap:10px;height:170px;padding-top:10px}
+.chart div{flex:1;background:linear-gradient(var(--ac),var(--ac2));border-radius:7px 7px 0 0;opacity:.85;position:relative;transition:.2s}
+.chart div:hover{opacity:1}
+.chart div span{position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);font-size:11px;color:var(--mut)}
+.chart-w{padding-bottom:22px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:12px}
+.cal span{padding:6px 0;border-radius:8px;color:var(--mut)}
+.cal .h{font-weight:700;color:var(--tx)}
+.cal .d{color:var(--tx);cursor:pointer}
+.cal .d:hover{background:var(--pn2)}
+.cal .hoje{background:var(--ac);color:#042;font-weight:800}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--bd);font-size:14px}
+th{color:var(--mut);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.tbl{overflow-x:auto}
+.tag{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:700}
+.tag.ok{background:rgba(52,211,153,.15);color:var(--ok)}
+.tag.wt{background:rgba(251,191,36,.15);color:var(--wa)}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.chip{background:var(--pn);border:1px solid var(--bd);padding:7px 14px;border-radius:99px;font-weight:600;color:var(--mut)}
+.chip[aria-pressed=true]{background:rgba(45,212,191,.14);border-color:var(--ac);color:var(--ac)}
+input[type=search]{background:var(--pn);border:1px solid var(--bd);color:var(--tx);padding:9px 14px;border-radius:10px;min-width:220px;font:inherit}
+input[type=search]:focus,button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.btn{background:var(--ac);color:#042;border:0;border-radius:10px;padding:9px 16px;font-weight:800}
+.btn.sec{background:var(--pn2);color:var(--tx);border:1px solid var(--bd)}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.team .av{width:56px;height:56px;font-size:18px;margin-bottom:10px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--bd);gap:14px}
+.row small{color:var(--mut);display:block}
+.sw{width:44px;height:25px;border-radius:99px;background:var(--bd);border:0;position:relative;flex:none}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:19px;height:19px;border-radius:50%;background:#fff;transition:.2s}
+.sw[aria-checked=true]{background:var(--ac2)}
+.sw[aria-checked=true]::after{left:22px}
+details{background:var(--pn);border:1px solid var(--bd);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700}
+details p{color:var(--mut);margin-top:8px}
+.big{font-size:34px;font-weight:800;color:var(--ac)}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(30px);background:#fff;color:#111;padding:11px 18px;border-radius:12px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:99;max-width:90vw;text-align:center}
+#toast.on{opacity:1;transform:translateX(-50%)}
+.cta{margin-top:30px;background:var(--pn);border:1px dashed var(--ac);border-radius:16px;padding:20px;display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap}
+.cta a{background:var(--ac);color:#042;text-decoration:none;font-weight:800;padding:10px 18px;border-radius:10px}
+.view[hidden]{display:none}
+@media(max-width:820px){.app{grid-template-columns:1fr}.side{flex-direction:row;overflow-x:auto;padding:10px;align-items:center}.clin,.user,.logo span{display:none}.nav{flex-direction:row}.nav button{white-space:nowrap}.cols{grid-template-columns:1fr}.main{padding:20px 16px 50px}}
+</style>
+</head>
+<body>
+<div class="demo">Ambiente demonstrativo, dados fictícios · Modelo de demonstração da LJJ Web <a href="../vitacare.html">Voltar ao case</a></div>
+<div class="app">
+<aside class="side">
+ <div class="logo"><i>+</i><span>Vitacare</span></div>
+ <div class="clin">Clínica Vita – Unidade Jardins</div>
+ <nav class="nav" aria-label="Menu do sistema" id="nav"></nav>
+ <div class="user"><div class="av">AB</div><div>Ana Beatriz<small>Administradora</small></div></div>
+</aside>
+<main class="main" id="main">
+
+<section class="view" id="v-geral">
+ <h1>Bom dia, Dra. Ana</h1><p class="sub">Aqui está o resumo da clínica hoje.</p>
+ <div class="banner"><h2>Menos burocracia. Mais cuidado de verdade.</h2><p>Agenda, prontuários e financeiro em um só lugar.</p></div>
+ <div class="grid4">
+  <div class="card kpi"><small>Consultas hoje</small><b>24</b><span>▲ 8% vs. ontem</span></div>
+  <div class="card kpi"><small>Pacientes ativos</small><b>1.284</b><span>▲ 32 novos</span></div>
+  <div class="card kpi"><small>Receita do mês</small><b>R$ 48.520</b><span>▲ 12%</span></div>
+  <div class="card kpi"><small>Satisfação</small><b>98,2%</b><span>▲ 0,4 pt</span></div>
+ </div>
+ <div class="cols">
+  <div class="card chart-w"><h2>Atividade da semana · 142 consultas</h2><div class="chart" id="chart"></div></div>
+  <div class="card"><h2>Junho 2025</h2><div class="cal" id="cal"></div></div>
+ </div>
+ <div class="card"><h2>Próximas consultas</h2><div class="tbl" id="prox"></div></div>
+</section>
+
+<section class="view" id="v-agenda" hidden>
+ <h1>Agenda</h1><p class="sub">Consultas do dia, filtre por status ou busque um paciente.</p>
+ <div class="bar" id="ag-bar">
+  <button class="chip" type="button" data-f="Todas" aria-pressed="true">Todas</button>
+  <button class="chip" type="button" data-f="Confirmada" aria-pressed="false">Confirmadas</button>
+  <button class="chip" type="button" data-f="Aguardando" aria-pressed="false">Aguardando</button>
+  <input type="search" id="busca" placeholder="Buscar paciente" aria-label="Buscar paciente">
+  <button class="btn" type="button" data-toast="Demonstração: aqui abriria o formulário de nova consulta.">+ Nova consulta</button>
+ </div>
+ <div class="card tbl" id="ag"></div>
+ <p id="ag-vazio" class="sub" hidden style="margin-top:12px">Nenhuma consulta encontrada.</p>
+</section>
+
+<section class="view" id="v-pac" hidden>
+ <h1>Pacientes</h1><p class="sub">Cadastro de pacientes e acesso rápido ao histórico.</p>
+ <div class="card tbl" id="pac"></div>
+</section>
+
+<section class="view" id="v-pront" hidden>
+ <h1>Prontuários</h1><p class="sub">Registros clínicos organizados por paciente.</p>
+ <div class="card tbl" id="pront"></div>
+</section>
+
+<section class="view" id="v-fin" hidden>
+ <h1>Financeiro</h1><p class="sub">Visão do mês de junho.</p>
+ <div class="grid4">
+  <div class="card kpi"><small>Receita do mês</small><b>R$ 48.520</b></div>
+  <div class="card kpi"><small>Recebido</small><b>R$ 41.180</b></div>
+  <div class="card kpi"><small>A receber</small><b>R$ 7.340</b></div>
+  <div class="card kpi"><small>Ticket médio</small><b>R$ 341</b></div>
+ </div>
+ <div class="card"><h2>Últimos recebimentos</h2><div class="tbl"><table><thead><tr><th>Paciente</th><th>Serviço</th><th>Forma</th><th>Valor</th></tr></thead><tbody>
+  <tr><td>Mariana Souza</td><td>Consulta cardiologia</td><td>Cartão</td><td>R$ 380</td></tr>
+  <tr><td>Carlos Mendes</td><td>Retorno clínica geral</td><td>PIX</td><td>R$ 220</td></tr>
+  <tr><td>Beatriz Lima</td><td>Dermatologia</td><td>Convênio</td><td>R$ 310</td></tr>
+  <tr><td>Rafael Costa</td><td>Eletrocardiograma</td><td>PIX</td><td>R$ 190</td></tr>
+  <tr><td>Helena Prado</td><td>Consulta clínica geral</td><td>Cartão</td><td>R$ 260</td></tr></tbody></table></div></div>
+</section>
+
+<section class="view" id="v-eq" hidden>
+ <h1>Equipe médica</h1><p class="sub">Profissionais da unidade.</p>
+ <div class="team" id="team"></div>
+</section>
+
+<section class="view" id="v-cfg" hidden>
+ <h1>Configurações</h1><p class="sub">Preferências de notificações da clínica.</p>
+ <div class="card" id="cfg"></div>
+</section>
+
+<section class="view" id="v-ajuda" hidden>
+ <h1>Central de ajuda</h1><p class="sub">Perguntas frequentes.</p>
+ <details><summary>Como reagendar uma consulta?</summary><p>Na Agenda, localize o paciente e use a opção de reagendar. O paciente recebe o aviso automaticamente.</p></details>
+ <details><summary>Como funciona o lembrete automático?</summary><p>Em Configurações, ative os lembretes e o sistema avisa o paciente antes da consulta.</p></details>
+ <details><summary>Os dados dos pacientes ficam seguros?</summary><p>Em um projeto real, os dados ficam protegidos com acesso por perfil e seguindo a LGPD. Esta demonstração usa apenas dados fictícios.</p></details>
+ <details><summary>Posso ter um sistema assim para a minha clínica?</summary><p>Sim. A LJJ Web desenvolve sistemas sob medida. Peça um orçamento pelo botão abaixo.</p></details>
+</section>
+
+<section class="view" id="v-portal" hidden>
+ <h1>Meu cuidado</h1><p class="sub">Olá, Mariana. Esta é a visão do paciente (portal).</p>
+ <div class="card" style="margin-bottom:14px"><small style="color:var(--mut)">Próxima consulta</small><h2 style="margin:6px 0">Dra. Ana Beatriz · Cardiologia</h2><p>19 de junho, 09:00</p><p style="margin-top:12px"><button class="btn" type="button" data-toast="Demonstração: o paciente escolheria um novo horário.">Reagendar</button></p></div>
+ <h2>Seu cuidado em números</h2>
+ <div class="grid4">
+  <div class="card kpi"><small>Consultas</small><div class="big">04</div></div>
+  <div class="card kpi"><small>Novos exames</small><div class="big">2</div></div>
+  <div class="card kpi"><small>Especialistas</small><div class="big">3</div></div>
+ </div>
+</section>
+
+<div class="cta"><div><b>Quer um sistema assim para a sua clínica?</b><br><span style="color:var(--mut)">A LJJ Web desenvolve sob medida.</span></div><a href="https://wa.me/5517996356867?text=Ol%C3%A1!%20Vi%20a%20demonstra%C3%A7%C3%A3o%20Vitacare%20no%20site%20da%20LJJ%20Web%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer">Pedir orçamento</a></div>
+</main>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+var $=function(s,r){return (r||document).querySelector(s)};
+var AP=[["Mariana Souza","Dra. Ana Beatriz","09:00","Cardiologia","Confirmada"],["Carlos Mendes","Dr. Paulo Ribeiro","09:40","Clínica geral","Confirmada"],["Beatriz Lima","Dra. Camila Torres","10:20","Dermatologia","Aguardando"],["Rafael Costa","Dra. Ana Beatriz","11:00","Cardiologia","Confirmada"],["Helena Prado","Dr. Paulo Ribeiro","11:40","Clínica geral","Aguardando"],["Lucas Ferreira","Dra. Camila Torres","14:00","Dermatologia","Confirmada"],["Sofia Almeida","Dra. Ana Beatriz","14:40","Cardiologia","Aguardando"],["Pedro Nunes","Dr. Paulo Ribeiro","15:20","Clínica geral","Confirmada"]];
+var TABS=[["geral","Visão geral"],["agenda","Agenda"],["pac","Pacientes"],["pront","Prontuários"],["fin","Financeiro"],["eq","Equipe médica"],["cfg","Configurações"],["ajuda","Central de ajuda"],["portal","Portal do paciente"]];
+function tag(s){return '<span class="tag '+(s==='Confirmada'?'ok':'wt')+'">'+s+'</span>'}
+function tbl(rows){return '<table><thead><tr><th>Paciente</th><th>Profissional</th><th>Horário</th><th>Tipo</th><th>Status</th></tr></thead><tbody>'+rows.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td><td>'+tag(r[4])+'</td></tr>'}).join('')+'</tbody></table>'}
+var tt;function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('on')},2600)}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-toast]');if(b)toast(b.getAttribute('data-toast'))});
+// menu
+var nav=$('#nav');
+nav.innerHTML=TABS.map(function(t){return '<button type="button" data-t="'+t[0]+'">'+t[1]+'</button>'}).join('');
+function go(id){TABS.forEach(function(t){$('#v-'+t[0]).hidden=t[0]!==id});Array.prototype.forEach.call(nav.children,function(b){if(b.getAttribute('data-t')===id)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});window.scrollTo(0,0);if(location.hash!=='#'+id)history.replaceState(null,'','#'+id)}
+nav.addEventListener('click',function(e){var b=e.target.closest('button');if(b)go(b.getAttribute('data-t'))});
+// geral
+var dias=[42,52,64,48,70,58,30],nm=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
+$('#chart').innerHTML=dias.map(function(v,i){return '<div style="height:'+(v/70*100)+'%" title="'+v+' consultas"><span>'+nm[i]+'</span></div>'}).join('');
+var cal='';['D','S','T','Q','Q','S','S'].forEach(function(d){cal+='<span class="h">'+d+'</span>'});
+for(var i=0;i<0;i++)cal+='<span></span>';
+for(var d=1;d<=30;d++)cal+='<span class="d'+(d===18?' hoje':'')+'" data-toast="Demonstração: dia '+d+' de junho.">'+d+'</span>';
+$('#cal').innerHTML=cal;
+$('#prox').innerHTML=tbl(AP.slice(0,4));
+// agenda
+var fil='Todas';
+function ag(){var q=$('#busca').value.trim().toLowerCase();var r=AP.filter(function(a){return(fil==='Todas'||a[4]===fil)&&a[0].toLowerCase().indexOf(q)>-1});$('#ag').innerHTML=r.length?tbl(r):'';$('#ag').hidden=!r.length;$('#ag-vazio').hidden=!!r.length}
+$('#ag-bar').addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;fil=b.getAttribute('data-f');Array.prototype.forEach.call($('#ag-bar').querySelectorAll('.chip'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});ag()});
+$('#busca').addEventListener('input',ag);ag();
+// pacientes/prontuarios (reuso)
+$('#pac').innerHTML=tbl(AP);$('#pront').innerHTML=tbl(AP);
+// equipe
+$('#team').innerHTML=[["AB","Dra. Ana Beatriz","Cardiologia"],["PR","Dr. Paulo Ribeiro","Clínica geral"],["CT","Dra. Camila Torres","Dermatologia"]].map(function(p){return '<div class="card"><div class="av">'+p[0]+'</div><h2 style="margin:0">'+p[1]+'</h2><p style="color:var(--mut);margin-bottom:8px">'+p[2]+'</p><p>'+tag('Confirmada').replace('Confirmada','Disponível')+'</p><p style="margin-top:12px"><button class="btn sec" type="button" data-toast="Demonstração: aqui abriria o perfil do profissional.">Ver perfil</button></p></div>'}).join('');
+// config
+$('#cfg').innerHTML=[["Lembretes de consulta","Avisar o paciente antes do horário",1],["Resumo semanal","Receber um resumo por e-mail toda segunda",0],["Notificações","Alertas de novos agendamentos",1]].map(function(c){return '<div class="row"><div><b>'+c[0]+'</b><small>'+c[1]+'</small></div><button type="button" class="sw" role="switch" aria-checked="'+(c[2]?'true':'false')+'" aria-label="'+c[0]+'"></button></div>'}).join('');
+$('#cfg').addEventListener('click',function(e){var s=e.target.closest('.sw');if(s)s.setAttribute('aria-checked',s.getAttribute('aria-checked')==='true'?'false':'true')});
+var h=location.hash.slice(1);go(TABS.some(function(t){return t[0]===h})?h:'geral');
+window.addEventListener('hashchange',function(){var x=location.hash.slice(1);if(TABS.some(function(t){return t[0]===x}))go(x)});
+})();
+</script>
+</body>
+</html>
