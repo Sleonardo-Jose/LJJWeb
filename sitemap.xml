@@ -2,92 +2,97 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://ljjweb.netlify.app/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://ljjweb.netlify.app/modelos.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://ljjweb.netlify.app/contato.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://ljjweb.netlify.app/lojaprodutos.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://ljjweb.netlify.app/cardprofile.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://ljjweb.netlify.app/esporte.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://ljjweb.netlify.app/eletronico.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://ljjweb.netlify.app/vendaPc.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://ljjweb.netlify.app/petshop.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://ljjweb.netlify.app/joalheria.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://ljjweb.netlify.app/clinica.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://ljjweb.netlify.app/advocacia.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://ljjweb.netlify.app/restaurante.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://ljjweb.netlify.app/salao.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://ljjweb.netlify.app/imobiliaria.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://ljjweb.netlify.app/vitacare.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://ljjweb.netlify.app/patinhas.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://ljjweb.netlify.app/ljjexpress.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ljjweb.netlify.app/ljjimobiliaria.html</loc>
+    <lastmod>2026-12-14</lastmod>
     <priority>0.6</priority>
   </url>
 </urlset>
