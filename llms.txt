@@ -38,6 +38,7 @@ Os valores não ficam públicos: o orçamento é combinado pelo WhatsApp, confor
 - [Loja virtual para pet shop (Patinhas & Cia)](https://ljjweb.netlify.app/patinhas.html) (demo: https://ljjweb.netlify.app/demos/patinhas.html)
 - [Site e painel para transportadora (LJJ Express)](https://ljjweb.netlify.app/ljjexpress.html) (demo: https://ljjweb.netlify.app/demos/ljjexpress.html)
 - [Site para imobiliária de alto padrão (LJJImobiliaria)](https://ljjweb.netlify.app/ljjimobiliaria.html) (demo: https://ljjweb.netlify.app/demos/ljjimobiliaria.html)
+- [Site de delivery para lanchonete (LJJLanchonete)](https://ljjweb.netlify.app/ljjlanchonete.html) (demo: https://ljjweb.netlify.app/demos/ljjlanchonete.html)
 
 ## Todos os modelos
 - [Loja de produtos](https://ljjweb.netlify.app/lojaprodutos.html): Veja um modelo de site de vendas para loja de produtos (exemplo: tênis): vitrine, contatos e design responsivo, feito pela LJJ Web.
@@ -56,6 +57,7 @@ Os valores não ficam públicos: o orçamento é combinado pelo WhatsApp, confor
 - [Loja virtual para pet shop (Patinhas & Cia)](https://ljjweb.netlify.app/patinhas.html): Exemplo de loja virtual para pet shop: catálogo, carrinho e Banho & Tosa. Ambiente demonstrativo com dados fictícios. Por LJJ Web.
 - [Site e painel para transportadora (LJJ Express)](https://ljjweb.netlify.app/ljjexpress.html): Exemplo de site de transportadora com área do cliente e painel de ordens, rastreamento e documentos. Ambiente demonstrativo com dados fictícios. Por LJJ Web.
 - [Site para imobiliária de alto padrão (LJJImobiliaria)](https://ljjweb.netlify.app/ljjimobiliaria.html): Exemplo de site para imobiliária de alto padrão: busca, imóveis em evidência e contato. Ambiente demonstrativo com dados fictícios. Por LJJ Web.
+- [Site de delivery para lanchonete (LJJLanchonete)](https://ljjweb.netlify.app/ljjlanchonete.html): Exemplo de site de delivery para lanchonete: cardápio em cards, sacola e entrega grátis. Ambiente demonstrativo com dados fictícios. Por LJJ Web.
 
 ## Perguntas frequentes
 - Onde fica a LJJ Web e quais regiões ela atende? A LJJ Web é de São José do Rio Preto - SP e atende todo o Brasil, de forma remota: o orçamento, o acompanhamento e a entrega são feitos online, por WhatsApp e e-mail.

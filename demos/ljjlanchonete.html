@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>LJJLanchonete · Demonstração | LJJ Web</title>
+<meta name="description" content="Ambiente demonstrativo, dados fictícios. Modelo de site de delivery de lanchonete da LJJ Web.">
+<style>
+:root{--r:#ff0020;--rd:#d90018;--y:#f5f52a;--ink:#3b1d12}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",Arial,Helvetica,sans-serif;color:var(--ink);background:#fff;line-height:1.5;font-size:16px;overflow-x:hidden}
+a{color:inherit}
+.demo{background:var(--y);color:#222;font-size:13px;text-align:center;padding:8px 12px;font-weight:600}
+.demo a{color:#a00010;margin-left:8px;display:inline-block;padding:10px 4px;min-height:44px;line-height:24px}
+.red{background:var(--r);color:#fff}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:16px;padding-bottom:16px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:22px;letter-spacing:-1px;text-decoration:none;min-height:44px}
+.logo i{width:42px;height:42px;border-radius:50%;background:var(--y);color:var(--r);display:grid;place-items:center;font-style:normal;font-size:22px}
+.logo b{color:var(--y)}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav a{font-weight:700;font-size:15px;text-decoration:none;padding:10px 12px;min-height:44px;display:inline-flex;align-items:center}
+.right{display:flex;gap:10px;align-items:center}
+.open{border:1px solid #fff8;border-radius:99px;padding:10px 14px;font-size:13px;font-weight:700;min-height:44px;display:inline-flex;align-items:center}
+.bag{width:46px;height:46px;border-radius:50%;background:var(--y);color:var(--r);border:0;font-size:20px;position:relative;cursor:pointer;font-weight:900}
+.bag em{position:absolute;top:-4px;right:-4px;background:#222;color:#fff;font-size:12px;border-radius:99px;min-width:20px;height:20px;line-height:20px;font-style:normal}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;padding-top:30px;padding-bottom:70px}
+.tag{display:inline-block;border:1px solid #fff8;border-radius:99px;padding:8px 14px;font-size:12px;font-weight:800;letter-spacing:.1em}
+h1{font-size:clamp(46px,8vw,96px);line-height:.92;letter-spacing:-.05em;font-weight:900;margin:22px 0}
+h1 span{color:var(--y);display:block}
+.hero p{font-size:18px;max-width:520px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0}
+.b1,.b2{border-radius:14px;padding:14px 24px;font-weight:800;text-decoration:none;min-height:48px;display:inline-flex;align-items:center;border:1px solid #fff9;font-size:16px}
+.b1{background:var(--y);color:var(--ink);border-color:var(--y)}
+.rate{display:flex;align-items:center;gap:12px;font-size:13px}
+.rate b{color:var(--y);font-size:15px}
+.av{display:flex}.av i{width:34px;height:34px;border-radius:50%;background:var(--y);color:var(--r);font-style:normal;font-weight:800;display:grid;place-items:center;margin-right:-8px;border:2px solid var(--r);font-size:13px}
+.pw{position:relative;max-width:520px;margin:0 auto;width:100%}.pic{position:relative;border-radius:50% 46% 50% 44%;overflow:hidden;aspect-ratio:1;background:#3a2a20;max-width:520px;margin:0 auto;width:100%}
+.pic svg{width:100%;height:100%;display:block}
+.fl{position:absolute;background:#fff;color:var(--ink);border-radius:16px;padding:10px 16px;font-weight:700;box-shadow:0 10px 30px #0004;font-size:14px}
+.f1{top:8%;left:-4%}.f2{bottom:6%;right:-2%;font-size:13px}.f2 strong{display:block;font-size:20px;margin-top:2px}
+.strip{background:var(--y);color:#444;overflow:hidden;white-space:nowrap;padding:14px 0;font-weight:700;letter-spacing:.18em;font-size:13px}
+.strip div{display:inline-block;animation:mv 30s linear infinite}
+.strip span{margin:0 22px}.strip em{color:var(--r);font-style:normal}
+@keyframes mv{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.strip div{animation:none}}
+.menu{padding:70px 0;background:#fff}
+.menu h2,.how h2{font-size:clamp(32px,5vw,52px);letter-spacing:-.04em;font-weight:900;line-height:1.05}
+.menu .sub{color:#7a5a4a;margin:8px 0 30px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.card{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 6px 24px #3b1d1214;display:flex;flex-direction:column}
+.ph{position:relative;aspect-ratio:16/10;overflow:hidden}.ph svg{width:100%;height:100%;display:block}
+.badge{position:absolute;top:10px;left:10px;background:var(--y);color:var(--ink);font-size:12px;font-weight:800;padding:5px 10px;border-radius:99px}
+.cb{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.meta{display:flex;gap:14px;font-size:13px;color:#7a5a4a}.meta span:first-child{color:#9a7b00;font-weight:700}
+.cb h3{font-size:19px;font-weight:800}.cb p{font-size:14px;color:#6b4b3b;flex:1}
+.buy{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;margin-top:10px}
+.pr s{display:block;font-size:12px;color:#a08a80}.pr strong{font-size:22px;color:var(--r)}
+.add{background:var(--r);color:#fff;border:0;border-radius:14px;padding:12px 14px;font-weight:800;font-size:14px;cursor:pointer;min-height:44px}
+.add:hover{background:var(--rd)}
+.how{padding:80px 0}.how .k{text-align:center;color:var(--y);font-weight:800;letter-spacing:.14em;font-size:13px}
+.how h2{text-align:center;margin:10px 0 36px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.st{border:1px solid #fff6;border-radius:24px;padding:26px;position:relative}
+.st .n{position:absolute;right:20px;top:14px;font-size:40px;font-weight:900;color:#fff4}
+.st .ic{width:48px;height:48px;border-radius:14px;background:var(--y);display:grid;place-items:center;font-size:24px;margin-bottom:18px}
+.st h3{font-size:22px;margin-bottom:6px}.st p{font-size:15px}
+.free{background:#fff;color:var(--ink);border-radius:26px;margin-top:22px;padding:20px 26px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.free .ic{width:48px;height:48px;border-radius:50%;background:var(--y);display:grid;place-items:center;font-size:22px}
+.free div.t{flex:1;min-width:200px}.free b{font-size:20px}.free small{display:block;color:#7a5a4a;font-size:13px}
+.free a{background:var(--r);color:#fff;border-radius:14px;padding:14px 22px;font-weight:800;text-decoration:none;min-height:48px;display:inline-flex;align-items:center}
+footer{background:var(--rd);color:#fff;padding:44px 0 30px}
+footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}
+footer h4{color:var(--y);margin-bottom:10px;font-size:16px}footer p,footer li{font-size:14px;list-style:none;margin-bottom:6px}
+.copy{grid-column:1/-1;border-top:1px solid #fff4;padding-top:16px;font-size:13px;opacity:.9}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(120px);background:#222;color:#fff;padding:14px 20px;border-radius:14px;font-size:14px;transition:.3s;z-index:9;max-width:92vw;text-align:center}
+.toast.on{transform:translateX(-50%) translateY(0)}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}.hero .wrap{grid-template-columns:1fr}.steps{grid-template-columns:1fr}footer .wrap{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.open{display:none}footer .wrap{grid-template-columns:1fr}nav{order:3;width:100%;justify-content:center}.f1{left:0}.f2{right:0}}
+</style></head><body>
+<div class="demo">Ambiente demonstrativo, dados fictícios · Modelo de demonstração da LJJ Web <a href="../ljjlanchonete.html">Voltar ao case</a></div>
+<div class="red"><header><div class="wrap"><a class="logo" href="#top"><i>🔥</i>LJJ<b>Lanchonete</b></a>
+<nav aria-label="Principal"><a href="#cardapio">Cardápio</a><a href="#cardapio">Ofertas</a><a href="#como">Como funciona</a></nav>
+<div class="right"><span class="open">● Aberto até 23h</span><button class="bag" type="button" aria-label="Sacola" id="bag">🛍<em id="cnt">0</em></button></div></div></header>
+<section class="hero" id="top"><div class="wrap"><div><span class="tag">O SABOR QUE CHEGA VOANDO</span>
+<h1>Fome de quê?<span>A gente resolve.</span></h1>
+<p>Burger suculento, pizza esticada na mão, dog caprichado e açaí bem cremoso. Você escolhe, a gente faz na hora.</p>
+<div class="btns"><a class="b1" href="#cardapio">Pedir agora →</a><a class="b2" href="#cardapio">Ver ofertas</a></div>
+<div class="rate"><div class="av"><i>L</i><i>J</i><i>J</i></div><div><b>★★★★★ 4,9</b><br>+2 mil pedidos felizes</div></div></div>
+<div class="pw"><div class="pic"><svg viewBox="0 0 200 130" role="img" aria-label="Ilustração de hambúrguer"><rect width="200" height="130" fill="#3a2a20"/><path d="M40 62a60 40 0 0 1 120 0z" fill="#d9822b"/><circle cx="80" cy="44" r="2" fill="#f6e3b4"/><circle cx="105" cy="38" r="2" fill="#f6e3b4"/><circle cx="125" cy="48" r="2" fill="#f6e3b4"/><rect x="36" y="62" width="128" height="8" rx="4" fill="#6bb23a"/><rect x="40" y="70" width="120" height="8" rx="4" fill="#f5c518"/><rect x="38" y="78" width="124" height="12" rx="6" fill="#5a2d1b"/><rect x="42" y="90" width="116" height="8" rx="4" fill="#d63a2a"/><path d="M42 98h116a8 8 0 0 1-8 14H50a8 8 0 0 1-8-14z" fill="#d9822b"/></svg></div><div class="fl f1">⏱ 30–45 min</div><div class="fl f2">OFERTA DA CASA<strong>Combo LJJ · R$ 39,90</strong></div></div></div></section>
+<div class="strip" aria-hidden="true"><div><span>ARTESANAIS</span><em>🔥</em><span>PIZZA DE VERDADE</span><em>🔥</em><span>AÇAÍ CREMOSO</span><em>🔥</em><span>ENTREGA GRÁTIS ACIMA DE R$ 60</span><em>🔥</em><span>FEITO NA HORA</span><em>🔥</em><span>ARTESANAIS</span><em>🔥</em><span>PIZZA DE VERDADE</span><em>🔥</em><span>AÇAÍ CREMOSO</span><em>🔥</em><span>ENTREGA GRÁTIS ACIMA DE R$ 60</span><em>🔥</em><span>FEITO NA HORA</span><em>🔥</em><span>ARTESANAIS</span><em>🔥</em><span>PIZZA DE VERDADE</span><em>🔥</em><span>AÇAÍ CREMOSO</span><em>🔥</em><span>ENTREGA GRÁTIS ACIMA DE R$ 60</span><em>🔥</em><span>FEITO NA HORA</span><em>🔥</em><span>ARTESANAIS</span><em>🔥</em><span>PIZZA DE VERDADE</span><em>🔥</em><span>AÇAÍ CREMOSO</span><em>🔥</em><span>ENTREGA GRÁTIS ACIMA DE R$ 60</span><em>🔥</em><span>FEITO NA HORA</span><em>🔥</em></div></div></div>
+<main><section class="menu" id="cardapio"><div class="wrap"><h2>Cardápio da casa</h2><p class="sub">Escolha seus favoritos e monte a sacola. Itens e preços fictícios.</p><div class="grid">
+<article class="card"><div class="ph"><svg viewBox="0 0 200 130" role="img" aria-label="Ilustração de hambúrguer"><rect width="200" height="130" fill="#3a2a20"/><path d="M40 62a60 40 0 0 1 120 0z" fill="#d9822b"/><circle cx="80" cy="44" r="2" fill="#f6e3b4"/><circle cx="105" cy="38" r="2" fill="#f6e3b4"/><circle cx="125" cy="48" r="2" fill="#f6e3b4"/><rect x="36" y="62" width="128" height="8" rx="4" fill="#6bb23a"/><rect x="40" y="70" width="120" height="8" rx="4" fill="#f5c518"/><rect x="38" y="78" width="124" height="12" rx="6" fill="#5a2d1b"/><rect x="42" y="90" width="116" height="8" rx="4" fill="#d63a2a"/><path d="M42 98h116a8 8 0 0 1-8 14H50a8 8 0 0 1-8-14z" fill="#d9822b"/></svg></div><div class="cb"><div class="meta"><span>★ 4,9</span><span>⏱ 25–35 min</span></div><h3>Combo LJJ</h3><p>Smash burger, fritas crocantes e refrigerante lata 350 ml.</p><div class="buy"><div class="pr"><s>R$ 49,70</s><strong>R$ 39,90</strong></div><button type="button" class="add" data-p="39,90" data-n="Combo LJJ">+ Adicionar</button></div></div></article>
+<article class="card"><div class="ph"><svg viewBox="0 0 200 130" role="img" aria-label="Ilustração de hambúrguer"><rect width="200" height="130" fill="#3a2a20"/><path d="M40 62a60 40 0 0 1 120 0z" fill="#d9822b"/><circle cx="80" cy="44" r="2" fill="#f6e3b4"/><circle cx="105" cy="38" r="2" fill="#f6e3b4"/><circle cx="125" cy="48" r="2" fill="#f6e3b4"/><rect x="36" y="62" width="128" height="8" rx="4" fill="#6bb23a"/><rect x="40" y="70" width="120" height="8" rx="4" fill="#f5c518"/><rect x="38" y="78" width="124" height="12" rx="6" fill="#5a2d1b"/><rect x="42" y="90" width="116" height="8" rx="4" fill="#d63a2a"/><path d="M42 98h116a8 8 0 0 1-8 14H50a8 8 0 0 1-8-14z" fill="#d9822b"/></svg></div><div class="cb"><div class="meta"><span>★ 4,9</span><span>⏱ 30–40 min</span></div><h3>Combo Dupla Fome</h3><p>2 smash burgers, 2 fritas e 2 refrigerantes lata 350 ml.</p><div class="buy"><div class="pr"><s>R$ 82,00</s><strong>R$ 69,90</strong></div><button type="button" class="add" data-p="69,90" data-n="Combo Dupla Fome">+ Adicionar</button></div></div></article>
+<article class="card"><div class="ph"><svg viewBox="0 0 200 130" role="img" aria-label="Ilustração de hambúrguer"><rect width="200" height="130" fill="#3a2a20"/><path d="M40 62a60 40 0 0 1 120 0z" fill="#d9822b"/><circle cx="80" cy="44" r="2" fill="#f6e3b4"/><circle cx="105" cy="38" r="2" fill="#f6e3b4"/><circle cx="125" cy="48" r="2" fill="#f6e3b4"/><rect x="36" y="62" width="128" height="8" rx="4" fill="#6bb23a"/><rect x="40" y="70" width="120" height="8" rx="4" fill="#f5c518"/><rect x="38" y="78" width="124" height="12" rx="6" fill="#5a2d1b"/><rect x="42" y="90" width="116" height="8" rx="4" fill="#d63a2a"/><path d="M42 98h116a8 8 0 0 1-8 14H50a8 8 0 0 1-8-14z" fill="#d9822b"/></svg></div><div class="cb"><div class="meta"><span>★ 4,8</span><span>⏱ 20–30 min</span></div><h3>Smash Clássico</h3><p>Blend 100 g, queijo, alface, tomate, cebola roxa e molho LJJ.</p><div class="buy"><div class="pr"><strong>R$ 26,90</strong></div><button type="button" class="add" data-p="26,90" data-n="Smash Clássico">+ Adicionar</button></div></div></article>
+<article class="card"><div class="ph"><svg viewBox="0 0 200 130" role="img" aria-label="Ilustração de hambúrguer"><rect width="200" height="130" fill="#3a2a20"/><path d="M40 62a60 40 0 0 1 120 0z" fill="#d9822b"/><circle cx="80" cy="44" r="2" fill="#f6e3b4"/><circle cx="105" cy="38" r="2" fill="#f6e3b4"/><circle cx="125" cy="48" r="2" fill="#f6e3b4"/><rect x="36" y="62" width="128" height="8" rx="4" fill="#6bb23a"/><rect x="40" y="70" width="120" height="8" rx="4" fill="#f5c518"/><rect x="38" y="78" width="124" height="12" rx="6" fill="#5a2d1b"/><rect x="42" y="90" width="116" height="8" rx="4" fill="#d63a2a"/><path d="M42 98h116a8 8 0 0 1-8 14H50a8 8 0 0 1-8-14z" fill="#d9822b"/></svg></div><div class="cb"><div class="meta"><span>★ 4,9</span><span>⏱ 25–35 min</span></div><h3>Duplo Bacon</h3><p>2 blends 100 g, cheddar cremoso, bacon crocante e barbecue.</p><div class="buy"><div class="pr"><strong>R$ 34,90</strong></div><button type="button" class="add" data-p="34,90" data-n="Duplo Bacon">+ Adicionar</button></div></div></article>
+<article class="card"><div class="ph"><svg viewBox="0 0 200 130" role="img" aria-label="Ilustração de pizza"><rect width="200" height="130" fill="#7a4a2a"/><circle cx="100" cy="66" r="52" fill="#e0a03a"/><circle cx="100" cy="66" r="44" fill="#e8553a"/><circle cx="100" cy="66" r="40" fill="#f3d27a" opacity=".85"/><g fill="#b3261e"><circle cx="82" cy="52" r="7"/><circle cx="116" cy="58" r="7"/><circle cx="96" cy="84" r="7"/><circle cx="76" cy="74" r="6"/><circle cx="122" cy="80" r="6"/></g><g fill="#3f8f3a"><circle cx="100" cy="62" r="3"/><circle cx="88" cy="68" r="3"/><circle cx="110" cy="46" r="3"/></g><path d="M100 66L100 14M100 66L148 40M100 66L152 70M100 66L132 112" stroke="#7a4a2a" stroke-width="1.5"/></svg><span class="badge">8 FATIAS</span></div><div class="cb"><div class="meta"><span>★ 4,8</span><span>⏱ 35–45 min</span></div><h3>Pizza Calabresa</h3><p>Molho artesanal, muçarela, calabresa fatiada, cebola e orégano.</p><div class="buy"><div class="pr"><strong>R$ 49,90</strong></div><button type="button" class="add" data-p="49,90" data-n="Pizza Calabresa">+ Adicionar</button></div></div></article>
+<article class="card"><div class="ph"><svg viewBox="0 0 200 130" role="img" aria-label="Ilustração de pizza"><rect width="200" height="130" fill="#7a4a2a"/><circle cx="100" cy="66" r="52" fill="#e0a03a"/><circle cx="100" cy="66" r="44" fill="#e8553a"/><circle cx="100" cy="66" r="40" fill="#f3d27a" opacity=".85"/><g fill="#b3261e"><circle cx="82" cy="52" r="7"/><circle cx="116" cy="58" r="7"/><circle cx="96" cy="84" r="7"/><circle cx="76" cy="74" r="6"/><circle cx="122" cy="80" r="6"/></g><g fill="#3f8f3a"><circle cx="100" cy="62" r="3"/><circle cx="88" cy="68" r="3"/><circle cx="110" cy="46" r="3"/></g><path d="M100 66L100 14M100 66L148 40M100 66L152 70M100 66L132 112" stroke="#7a4a2a" stroke-width="1.5"/></svg></div><div class="cb"><div class="meta"><span>★ 4,9</span><span>⏱ 35–45 min</span></div><h3>Frango com Catupiry</h3><p>Frango temperado, muçarela, catupiry original e milho.</p><div class="buy"><div class="pr"><strong>R$ 54,90</strong></div><button type="button" class="add" data-p="54,90" data-n="Frango com Catupiry">+ Adicionar</button></div></div></article>
+<article class="card"><div class="ph"><svg viewBox="0 0 200 130" role="img" aria-label="Ilustração de cachorro-quente"><rect width="200" height="130" fill="#37b7c4"/><g><rect x="30" y="38" width="140" height="22" rx="11" fill="#e8b25a"/><rect x="38" y="34" width="124" height="14" rx="7" fill="#c9262a"/><path d="M40 41q15-6 30 0t30 0 30 0 30 0" stroke="#f5c518" stroke-width="4" fill="none"/></g><g><rect x="30" y="76" width="140" height="22" rx="11" fill="#e8b25a"/><rect x="38" y="72" width="124" height="14" rx="7" fill="#a8341f"/><path d="M40 79q15-6 30 0t30 0 30 0 30 0" stroke="#f5f5f5" stroke-width="4" fill="none"/></g></svg><span class="badge">QUERIDINHO</span></div><div class="cb"><div class="meta"><span>★ 4,8</span><span>⏱ 15–25 min</span></div><h3>Dog Prensado</h3><p>Pão tostado, salsicha, queijo, presunto e maionese da casa.</p><div class="buy"><div class="pr"><strong>R$ 18,90</strong></div><button type="button" class="add" data-p="18,90" data-n="Dog Prensado">+ Adicionar</button></div></div></article>
+<article class="card"><div class="ph"><svg viewBox="0 0 200 130" role="img" aria-label="Ilustração de cachorro-quente"><rect width="200" height="130" fill="#37b7c4"/><g><rect x="30" y="38" width="140" height="22" rx="11" fill="#e8b25a"/><rect x="38" y="34" width="124" height="14" rx="7" fill="#c9262a"/><path d="M40 41q15-6 30 0t30 0 30 0 30 0" stroke="#f5c518" stroke-width="4" fill="none"/></g><g><rect x="30" y="76" width="140" height="22" rx="11" fill="#e8b25a"/><rect x="38" y="72" width="124" height="14" rx="7" fill="#a8341f"/><path d="M40 79q15-6 30 0t30 0 30 0 30 0" stroke="#f5f5f5" stroke-width="4" fill="none"/></g></svg></div><div class="cb"><div class="meta"><span>★ 4,7</span><span>⏱ 20–30 min</span></div><h3>Dog LJJ Completo</h3><p>2 salsichas, milho, ervilha, batata palha, queijo e molho especial.</p><div class="buy"><div class="pr"><strong>R$ 23,90</strong></div><button type="button" class="add" data-p="23,90" data-n="Dog LJJ Completo">+ Adicionar</button></div></div></article>
+</div></div></section>
+<section class="how red" id="como"><div class="wrap"><div class="k">DO CLIQUE À PRIMEIRA MORDIDA</div><h2>Simples assim. Gostoso desse jeito.</h2>
+<div class="steps"><div class="st"><span class="n">01</span><div class="ic">🛍</div><h3>Monte sua sacola</h3><p>Escolha seus favoritos e personalize a quantidade do seu jeito.</p></div>
+<div class="st"><span class="n">02</span><div class="ic">👨‍🍳</div><h3>A gente prepara</h3><p>Tudo feito na hora, com ingredientes frescos e muito capricho.</p></div>
+<div class="st"><span class="n">03</span><div class="ic">📦</div><h3>Receba ou retire</h3><p>Entrega ágil no seu endereço ou retirada sem taxa no balcão.</p></div></div>
+<div class="free"><div class="ic">🛵</div><div class="t"><b>Entrega grátis acima de R$ 60</b><small>Abaixo disso, a taxa é só R$ 6,90.</small></div><a href="#cardapio">Montar meu pedido</a></div></div></section></main>
+<footer><div class="wrap"><div><a class="logo" href="#top"><i>🔥</i>LJJ<b>Lanchonete</b></a><p style="margin-top:10px">O sabor que chega voando.</p></div>
+<div><h4>Onde estamos</h4><ul><li>Rua Exemplo, 123 — Centro</li><li>(00) 0000-0000</li><li>contato@exemplo.com.br</li></ul></div>
+<div><h4>Peça do seu jeito</h4><ul><li>Pix, cartão ou dinheiro</li><li>Aberto todos os dias até 23h</li></ul></div>
+<div class="copy">© 2026 LJJLanchonete · Site de demonstração · Dados fictícios · Modelo da LJJ Web</div></div></footer>
+<div class="toast" id="t" role="status"></div>
+<script>
+var c=0,t=document.getElementById("t"),n=document.getElementById("cnt");
+document.querySelectorAll(".add").forEach(function(b){b.addEventListener("click",function(){c++;n.textContent=c;t.textContent=b.dataset.n+" adicionado à sacola (demonstração)";t.classList.add("on");clearTimeout(window._t);window._t=setTimeout(function(){t.classList.remove("on")},2000)})});
+document.getElementById("bag").addEventListener("click",function(){t.textContent="Sacola de demonstração: "+c+" item(ns). Nenhum pedido real é feito.";t.classList.add("on");clearTimeout(window._t);window._t=setTimeout(function(){t.classList.remove("on")},2500)});
+</script></body></html>
