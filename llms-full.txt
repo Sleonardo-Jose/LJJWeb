@@ -29,6 +29,8 @@ Os valores não ficam públicos: o orçamento é combinado pelo WhatsApp, confor
 - [Contato e orçamento](https://ljjweb.netlify.app/contato.html)
 
 ## Cases e exemplos (ambientes demonstrativos, com dados fictícios)
+- [LJJModas (loja de moda)](https://ljjweb.netlify.app/lojaprodutos.html) (demo: https://ljjweb.netlify.app/demos/ljjmodas.html)
+- [Cartão digital: Mimo Café & Doceria](https://ljjweb.netlify.app/cardprofile.html) (demo: https://ljjweb.netlify.app/demos/cartao-digital.html)
 - [Loja de celulares premium](https://ljjweb.netlify.app/ljjcelimports.html) (demo: https://ljjweb.netlify.app/demos/ljjcelimports.html)
 - [Jornal / Jornalismo investigativo](https://ljjweb.netlify.app/vertice.html) (demo: https://ljjweb.netlify.app/demos/vertice.html)
 - [Clínica e consultório](https://ljjweb.netlify.app/clinica.html) (demo: https://ljjweb.netlify.app/demos/clinica.html)
@@ -48,8 +50,8 @@ Os valores não ficam públicos: o orçamento é combinado pelo WhatsApp, confor
 - [Farmácia digital (LJJSaudeParaTodos)](https://ljjweb.netlify.app/ljjsaudeparatodos.html) (demo: https://id-preview--4962ae56-8be1-44aa-85f1-a741d6faf1ab.lovable.app/)
 
 ## Todos os modelos
-- [LJJModas (loja de moda)](https://ljjweb.netlify.app/lojaprodutos.html): Loja de streetwear com vitrine de produtos, categorias interativas, contagem para lançamentos, lista VIP e carrinho. Demo por LJJ Web.
-- [Cartão de visita digital](https://ljjweb.netlify.app/cardprofile.html): Modelo de cartão de visita digital para empresas, lojas e prestadores de serviços: contatos, logotipo e links em uma página só. Por LJJ Web.
+- [LJJModas (loja de moda)](https://ljjweb.netlify.app/lojaprodutos.html): Loja de streetwear com vitrine de produtos, categorias interativas, contagem para lançamentos, favoritos, busca e carrinho. Demo por LJJ Web.
+- [Cartão digital: Mimo Café & Doceria](https://ljjweb.netlify.app/cardprofile.html): Exemplo de cartão de visita digital com cardápio, pedidos pelo WhatsApp, localização e formulário de contato. Modelo fictício por LJJ Web.
 - [Divulgação de esportes](https://ljjweb.netlify.app/esporte.html): Modelo de site para profissionais e empresas do setor esportivo divulgarem serviços, eventos e promoções. Design responsivo por LJJ Web.
 - [Loja de celulares premium](https://ljjweb.netlify.app/ljjcelimports.html): LJJCelImports: demonstração interativa de site para loja de celulares premium, com vitrine, sacola e guia de escolha. Valores fictícios. Criado pela LJJ Web.
 - [Jornal / Jornalismo investigativo](https://ljjweb.netlify.app/vertice.html): Vértice: demonstração de site para jornal e jornalismo investigativo, com séries, filtros e newsletter. Conteúdo fictício. Criado pela LJJ Web.

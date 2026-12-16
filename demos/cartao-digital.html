@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mimo Café &amp; Doceria · Cartão digital (exemplo) | LJJ Web</title>
+<meta name="description" content="Exemplo fictício de cartão de visita digital criado pela LJJ Web.">
+<style>
+:root{--g:#1f7a57;--gd:#14513b;--y:#fdf98a;--c:#fbf6e9;--ink:#17352a;--mut:#6b8a7c}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#fff;line-height:1.5}
+.serif,h1,h2,h3{font-family:Georgia,"Times New Roman",serif}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.notice{background:var(--gd);color:#e8f5ee;font-size:12.5px;text-align:center;padding:7px 12px}
+.notice a{color:var(--y);font-weight:700;margin-left:8px;text-decoration:underline}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.brand{display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.2em;color:var(--g)}
+.brand i{width:26px;height:26px;border-radius:50%;background:var(--g);display:grid;place-items:center;color:#fff;font-style:normal;font-size:13px}
+.tops{display:flex;align-items:center;gap:14px;font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 20px;border-radius:999px;font-weight:700;font-size:14px;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn.p{background:var(--g);color:#fff}
+.btn.o{border:1px solid #cfe3d8;color:var(--gd);background:#fff}
+.btn.y{background:var(--y);color:var(--gd)}
+.cover{position:relative;height:170px;border-radius:28px 28px 0 0;background:var(--g);overflow:hidden}
+.cover .big{position:absolute;right:-10px;bottom:-40px;font-family:Georgia,serif;font-weight:700;font-size:200px;line-height:1;color:rgba(255,255,255,.12);letter-spacing:-.04em}
+.cover .sun{position:absolute;top:-60px;right:24%;width:100px;height:100px;border-radius:50%;background:var(--y)}
+.cover .tag{position:absolute;left:20px;top:22px;border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:999px;padding:5px 14px;font-size:11px;letter-spacing:.12em;font-weight:700;text-transform:uppercase;background:rgba(255,255,255,.12)}
+.cover .since{position:absolute;right:20px;bottom:18px;color:#e9f6ee;font-family:Georgia,serif;font-style:italic;font-weight:700}
+.prof{padding:0 20px;position:relative}
+.avatar{width:116px;height:116px;border-radius:50%;background:var(--y);border:5px solid #fff;margin-top:-58px;display:grid;place-items:center;font-family:Georgia,serif;font-weight:700;font-size:54px;color:var(--gd);position:relative}
+.avatar b{position:absolute;right:2px;bottom:6px;width:24px;height:24px;border-radius:50%;background:var(--g);border:2px solid #fff;color:#fff;font-size:12px;display:grid;place-items:center}
+.kick{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#7bb69b;margin-top:22px}
+h1{font-size:clamp(30px,6vw,40px);color:var(--gd);line-height:1.1;margin-top:6px}
+.slogan{font-family:Georgia,serif;font-style:italic;color:var(--g);font-size:20px;margin-top:10px}
+.about{color:#8a7f4a;max-width:480px;margin-top:14px;font-size:15px}
+.note{display:flex;align-items:center;gap:6px;font-size:12px;color:#a0956a;margin-top:10px}
+.note:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--g)}
+.actions{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:10px;margin-top:22px;align-items:center}
+.actions .btn.o{border:0;background:none}
+.sec{padding:56px 0 8px}
+.sec h2{font-size:clamp(26px,5vw,34px);color:var(--gd);margin-top:6px}
+.sec .sub{color:#a79f73;font-size:14px;margin-top:6px}
+.sech{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px}
+.filters{display:flex;gap:6px}
+.filters button{padding:8px 16px;border-radius:999px;font-size:13px;font-weight:600;color:var(--gd)}
+.filters button.on{background:var(--g);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+.card{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 2px 14px rgba(20,81,59,.12);display:flex;flex-direction:column}
+.card.hide{display:none}
+.ph{position:relative;aspect-ratio:5/4;background:var(--c)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.badge{position:absolute;left:10px;top:10px;background:#fff;color:var(--gd);font-size:11.5px;font-weight:700;border-radius:999px;padding:4px 11px}
+.cb{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.cb h3{font-size:18px;color:var(--gd)}
+.cb p{font-size:13px;color:#6f7f76;flex:1}
+.pr{display:flex;align-items:center;justify-content:space-between;margin-top:6px}
+.pr strong{font-family:Georgia,serif;font-size:19px;color:var(--gd)}
+.pr .btn{padding:8px 18px;font-size:13px}
+.fict{font-size:11.5px;color:#9aa89f;margin-top:14px}
+.party{background:var(--c);border-radius:28px;padding:34px 24px;margin-top:56px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.party h2{font-size:26px;color:var(--gd)}
+.party p{color:#6f7f76;margin-top:4px}
+.near{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:6px}
+.info{margin-top:18px;display:grid;gap:12px;font-size:14.5px}
+.info div{display:flex;gap:10px}
+.info span:first-child{color:var(--g)}
+form{background:#fff;border-radius:22px;box-shadow:0 2px 14px rgba(20,81,59,.12);padding:22px;margin-top:22px;display:grid;gap:12px;align-self:start}
+form h3{font-size:20px;color:var(--gd)}
+form small{color:#7b8b82}
+label{font-size:12.5px;font-weight:600;color:var(--gd)}
+input,textarea{width:100%;margin-top:4px;padding:11px 14px;border:1px solid #cfe3d8;border-radius:12px;font:inherit;font-size:14px;background:#fff}
+input:focus,textarea:focus{outline:2px solid var(--g);border-color:var(--g)}
+textarea{min-height:90px;resize:vertical}
+footer{background:var(--g);color:#fff;margin-top:64px;padding:34px 16px 90px;text-align:center}
+footer .serif{font-size:24px;font-weight:700}
+footer p{font-size:13px;opacity:.85;margin-top:4px}
+.cta{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);background:var(--gd);color:#fff;border-radius:999px;padding:10px 12px 10px 18px;display:flex;align-items:center;gap:12px;font-size:12.5px;box-shadow:0 8px 24px rgba(0,0,0,.25);z-index:10;white-space:nowrap}
+.cta a{background:var(--y);color:var(--gd);font-weight:700;border-radius:999px;padding:8px 14px}
+.toast{position:fixed;left:50%;top:60px;transform:translate(-50%,-20px);background:var(--gd);color:#fff;padding:10px 18px;border-radius:12px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:20}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:760px){
+ .grid{grid-template-columns:1fr 1fr}
+ .near{grid-template-columns:1fr}
+ .actions{grid-template-columns:1fr 1fr}
+ .actions .btn.p{grid-column:1/-1}
+ .actions .btn.o{border:1px solid #cfe3d8}
+ .cover .big{font-size:150px}
+ .cta{font-size:11.5px;padding:8px 10px 8px 14px;max-width:calc(100% - 20px)}
+}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.cover{border-radius:22px 22px 0 0}.tops .pers{display:none}}
+</style>
+</head>
+<body>
+<div class="notice">Modelo de demonstração · dados fictícios (preços, endereço e contatos de exemplo)</div>
+<div class="wrap">
+ <div class="top">
+  <div class="brand"><i>☕</i>CARTÃO DIGITAL</div>
+  <div class="tops"><button class="pers" id="pers">✎ Personalizar</button><button class="btn p" id="share">⤴ Compartilhar</button></div>
+ </div>
+ <div class="cover"><span class="tag">✦ Feito com carinho</span><div class="sun"></div><div class="big">MIMO</div><div class="since">desde 2018</div></div>
+ <div class="prof">
+  <div class="avatar">M<b>✓</b></div>
+  <div class="kick">Cafeteria • Confeitaria artesanal</div>
+  <h1>Mimo Café &amp; Doceria</h1>
+  <p class="slogan">Pequenos rituais, grandes sabores.</p>
+  <p class="about">Cafés especiais, doces feitos no dia e aquele carinho que transforma uma pausa em momento especial.</p>
+  <div class="note">Pedidos pelo WhatsApp</div>
+  <div class="actions">
+   <a class="btn p" id="wa-main" href="#" target="_blank" rel="noopener">WhatsApp</a>
+   <a class="btn o" href="#cardapio">Ver cardápio</a>
+   <a class="btn o" href="https://www.instagram.com/ljj_web" target="_blank" rel="noopener">Instagram</a>
+   <a class="btn o" href="https://ljjweb.netlify.app" target="_blank" rel="noopener">Nosso site</a>
+  </div>
+ </div>
+
+ <section class="sec" id="cardapio">
+  <div class="sech">
+   <div><div class="kick" style="margin-top:0">Da nossa cozinha para você</div><h2>Escolha seu favorito</h2><p class="sub">Toque em pedir e finalize direto com a gente.</p></div>
+   <div class="filters" id="filters"><button class="on" data-c="todos">Todos</button><button data-c="doces">Doces</button><button data-c="cafes">Cafés</button><button data-c="padaria">Padaria</button></div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="fict">Preços e itens fictícios, apenas para demonstração.</p>
+ </section>
+
+ <div class="party">
+  <div><h2>Vai comemorar algo especial?</h2><p>Fazemos bolos e doces para festas sob encomenda.</p></div>
+  <a class="btn p" id="wa-party" href="#" target="_blank" rel="noopener">Pedir orçamento</a>
+ </div>
+
+ <section class="sec" id="contato">
+  <div class="kick" style="margin-top:0">Estamos por perto</div>
+  <h2>Venha tomar um café</h2>
+  <p class="sub">Será um prazer receber você. Se preferir, chame a gente antes e deixe seu pedido pronto.</p>
+  <div class="near">
+   <div class="info">
+    <div><span>📍</span><span>Rua das Flores, 125 • Centro <em style="color:#9aa89f">(endereço fictício)</em></span></div>
+    <div><span>🕗</span><span>Seg-Sáb • 08h às 19h</span></div>
+    <div><span>✉</span><span id="mail"></span></div>
+    <div><span>📱</span><span id="wshow"></span></div>
+   </div>
+   <form id="form">
+    <h3>Fale com a gente</h3><small>Sua mensagem vai direto para o WhatsApp.</small>
+    <label>Seu nome<input id="fn" placeholder="Como podemos chamar você?" required></label>
+    <label>Mensagem<textarea id="fm" placeholder="Conte como podemos ajudar..." required></textarea></label>
+    <button class="btn p" type="submit">Enviar pelo WhatsApp</button>
+   </form>
+  </div>
+ </section>
+</div>
+<footer><div class="serif">Mimo Café &amp; Doceria</div><p>Um carinho em cada detalhe.</p><p style="margin-top:14px;font-size:12px">© 2026 • Cartão de visita digital</p></footer>
+<div class="cta"><span>Exemplo fictício criado pela LJJ Web</span><a id="cta" href="#" target="_blank" rel="noopener">Quero um cartão assim</a></div>
+<div class="toast" id="toast"></div>
+<script>
+var WA_NUM="5517996356867",WA_SHOW="(17) 99635-6867",EMAIL="ljjscorporation@gmail.com";
+var P=[
+{n:"Bolo de chocolate",c:"doces",b:"Mais pedido",d:"Massa macia com cobertura cremosa de chocolate.",p:18.90,i:"bolo"},
+{n:"Copo da felicidade",c:"doces",b:"Favorito da casa",d:"Camadas de creme, frutas e chocolate no copo.",p:22.00,i:"copo"},
+{n:"Croissant de pistache",c:"padaria",b:"Edição limitada",d:"Massa folhada crocante com recheio de pistache.",p:19.50,i:"croissant"},
+{n:"Cappuccino especial",c:"cafes",b:"",d:"Café intenso com leite vaporizado e espuma cremosa.",p:8.00,i:"cappuccino"},
+{n:"Latte caramelo",c:"cafes",b:"",d:"Café gelado com leite e calda de caramelo.",p:14.00,i:"latte"},
+{n:"Bolo de frutas vermelhas",c:"doces",b:"",d:"Camadas leves com creme e frutas vermelhas frescas.",p:21.00,i:"frutas"}];
+function wa(t){return "https://wa.me/"+WA_NUM+"?text="+encodeURIComponent(t)}
+function brl(v){return "R$ "+v.toFixed(2).replace(".",",")}
+function toast(t){var e=document.getElementById("toast");e.textContent=t;e.classList.add("on");setTimeout(function(){e.classList.remove("on")},2200)}
+var g=document.getElementById("grid");
+P.forEach(function(x,k){
+ var d=document.createElement("div");d.className="card";d.dataset.c=x.c;
+ d.innerHTML='<div class="ph"><img src="../img/mimo/'+x.i+'.webp" alt="'+x.n+'" width="560" height="448" loading="lazy">'+(x.b?'<span class="badge">'+x.b+'</span>':'')+'</div><div class="cb"><h3>'+x.n+'</h3><p>'+x.d+'</p><div class="pr"><strong>'+brl(x.p)+'</strong><a class="btn p" target="_blank" rel="noopener" href="'+wa("Olá! Vim pelo cartão digital da Mimo Café & Doceria e quero pedir: "+x.n+" ("+brl(x.p)+").")+'">Pedir</a></div></div>';
+ g.appendChild(d)});
+document.getElementById("filters").addEventListener("click",function(e){
+ var b=e.target.closest("button");if(!b)return;
+ [].forEach.call(this.children,function(s){s.classList.toggle("on",s===b)});
+ [].forEach.call(g.children,function(c){c.classList.toggle("hide",b.dataset.c!=="todos"&&c.dataset.c!==b.dataset.c)})});
+var hello="Olá! Vim pelo cartão digital da Mimo Café & Doceria.";
+document.getElementById("wa-main").href=wa(hello);
+document.getElementById("wa-party").href=wa("Olá! Gostaria de um orçamento de bolos e doces para uma festa.");
+document.getElementById("cta").href=wa("Olá! Vi o exemplo de cartão digital da LJJ Web e quero um cartão assim para o meu negócio.");
+document.getElementById("wshow").textContent=WA_SHOW+" (WhatsApp de exemplo)";
+document.getElementById("mail").textContent=EMAIL;
+document.getElementById("form").addEventListener("submit",function(e){
+ e.preventDefault();var n=document.getElementById("fn").value.trim(),m=document.getElementById("fm").value.trim();
+ window.open(wa("Olá! Meu nome é "+n+". "+m),"_blank","noopener")});
+document.getElementById("share").addEventListener("click",function(){
+ var u=location.href.split("#")[0];
+ if(navigator.share){navigator.share({title:"Mimo Café & Doceria",text:"Cartão digital de exemplo",url:u}).catch(function(){})}
+ else if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){toast("Link copiado!")},function(){toast(u)})}
+ else toast(u)});
+document.getElementById("pers").addEventListener("click",function(){toast("Na versão real, você personaliza cores, logo e links.")});
+</script>
+</body>
+</html>

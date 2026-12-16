@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LJJModas · Demonstração de loja de streetwear | LJJ Web</title>
+<meta name="description" content="LJJModas: loja conceito de streetwear. Ambiente demonstrativo da LJJ Web, produtos, preços e condições fictícios.">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#050505">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#050505;--bg2:#0d0e10;--card:#111214;--ln:#1f2124;--tx:#f2f2ee;--mu:#8b8f96;--ac:#b6f23c;--ac2:#6fe03a;--hd:Anton,"Bebas Neue",Impact,"Arial Narrow",system-ui,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+html{scroll-behavior:smooth;scroll-padding-top:120px;background:var(--bg)}
+body{background:var(--bg);color:var(--tx);font:400 16px/1.55 var(--sans);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img,svg{max-width:100%}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.w{width:min(1180px,100% - 32px);margin-inline:auto}
+h1,h2,h3,.hd{font-family:var(--hd);font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:1.02}
+.mono{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mu)}
+.top{background:var(--ac);color:#0a0c05;text-align:center;font:700 .74rem/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:9px 12px}
+.top a{text-decoration:underline;margin-left:10px;white-space:nowrap;display:inline-block;padding:6px 0}
+header.nav{position:sticky;top:0;z-index:50;background:rgba(5,5,5,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--ln)}
+header.nav .w{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--hd);font-size:1.45rem;letter-spacing:.02em;text-transform:uppercase}
+.logo i{width:32px;height:32px;border-radius:8px;background:var(--ac);color:#0a0c05;display:grid;place-items:center;font:normal 15px var(--hd)}
+nav.menu ul{display:flex;gap:6px;list-style:none}
+nav.menu a{display:block;padding:12px 12px;color:var(--mu);font-size:.92rem;border-radius:8px}
+nav.menu a:hover,nav.menu a.on{color:var(--tx)}
+.ic{display:flex;gap:2px;align-items:center}
+.ic button{position:relative;width:44px;height:44px;display:grid;place-items:center;border-radius:10px}
+.ic button:hover{background:rgba(255,255,255,.07)}
+.ic svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.cnt{position:absolute;top:3px;right:2px;min-width:18px;height:18px;border-radius:9px;background:var(--ac);color:#0a0c05;font:700 .68rem/18px var(--sans);text-align:center;padding:0 4px}
+.cnt[hidden]{display:none}
+.menubtn{display:none}
+.search{display:none;border-bottom:1px solid var(--ln);background:var(--bg2)}
+.search.on{display:block}
+.search .w{padding:12px 0}
+.search input{width:100%;height:48px;border-radius:12px;border:1px solid var(--ln);background:var(--bg);color:var(--tx);padding:0 16px;font:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:12px 28px;border-radius:12px;font-weight:700;border:1px solid transparent;transition:transform .15s,filter .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.pri{background:var(--ac);color:#0a0c05}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn.out{border-color:#3a3d42;color:var(--tx)}
+.btn.out:hover{border-color:var(--ac);color:var(--ac)}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding:56px 0 64px}
+.pill{display:inline-flex;gap:8px;align-items:center;border:1px solid #2c3a14;background:rgba(182,242,60,.08);color:var(--ac);border-radius:999px;padding:6px 14px;font:700 .72rem var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ac);box-shadow:0 0 10px var(--ac)}
+.hero h1{font-size:clamp(3.2rem,9vw,6.6rem);margin:18px 0 18px}
+.hero h1 em{font-style:normal;color:var(--ac)}
+.hero h1 span{display:block;color:transparent;-webkit-text-stroke:2px var(--tx)}
+.hero p.lead{color:var(--mu);max-width:46ch;font-size:1.06rem}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0}
+.drop{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.cd{display:flex;gap:8px}
+.cd div{min-width:58px;text-align:center;background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:8px 6px}
+.cd b{display:block;font:400 1.6rem/1 var(--hd)}
+.cd small{font:.6rem var(--mono);letter-spacing:.14em;color:var(--mu)}
+.herop{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--ln);aspect-ratio:760/670;background:var(--card)}
+.herop img{width:100%;height:100%;object-fit:cover;display:block}
+.sec{padding:64px 0}
+.sec h2{font-size:clamp(2.2rem,5vw,3.6rem);margin:8px 0 28px}
+.cats{display:grid;grid-template-columns:1.4fr 1fr;gap:32px;align-items:start}
+.cl a{display:grid;grid-template-columns:44px 1fr 24px;align-items:center;gap:8px;padding:18px 4px;border-top:1px solid var(--ln);width:100%;text-align:left}
+.cl a:last-child{border-bottom:1px solid var(--ln)}
+.cl b{font:400 1.9rem/1 var(--hd);text-transform:uppercase;display:block}
+.cl small{color:var(--mu)}
+.cl a:hover b{color:var(--ac)}
+.cl svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2}
+.cpanel{aspect-ratio:3/4;border-radius:18px;border:1px solid var(--ln);background:radial-gradient(circle at 50% 30%,#1b1d20,#0a0a0b);display:grid;place-items:center}
+.cpanel svg{width:70%;height:70%}
+.fil{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.fil button{border:1px solid var(--ln);border-radius:999px;padding:10px 18px;color:var(--mu);font-weight:600;min-height:44px}
+.fil button:hover{color:var(--tx)}
+.fil button.on{background:var(--ac);color:#0a0c05;border-color:var(--ac)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.p{display:flex;flex-direction:column}
+.pimg{position:relative;aspect-ratio:1/1.1;border-radius:16px;border:1px solid var(--ln);background:radial-gradient(circle at 50% 35%,#1d1f23,#0b0b0c);display:grid;place-items:center;overflow:hidden}
+.pimg svg{width:68%;height:68%;transition:transform .3s}
+.p:hover .pimg svg{transform:scale(1.06)}
+.badge{z-index:2;position:absolute;top:12px;left:12px;background:var(--ac);color:#0a0c05;font:700 .64rem var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
+.fav{z-index:2;position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
+.fav span{width:32px;height:32px;border-radius:50%;background:rgba(0,0,0,.6);display:grid;place-items:center}
+.fav svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:2}
+.fav.on svg{fill:var(--ac);stroke:var(--ac)}
+.pinfo{display:flex;justify-content:space-between;gap:10px;padding:12px 2px 8px}
+.pinfo h3{font:600 1rem/1.3 var(--sans);text-transform:none;letter-spacing:0;margin-top:2px}
+.price{text-align:right;font-weight:700;white-space:nowrap}
+.price s{display:block;color:var(--mu);font-weight:400;font-size:.8rem}
+.add{margin-top:auto;min-height:44px;border:1px solid #33363b;border-radius:10px;font-weight:700;font-size:.9rem}
+.add:hover{background:var(--ac);color:#0a0c05;border-color:var(--ac)}
+.empty{grid-column:1/-1;text-align:center;color:var(--mu);padding:40px 0}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.about ul{list-style:none;margin-top:22px;display:grid;gap:12px}
+.about li{display:flex;gap:12px;align-items:center}
+.about li::before{content:"✓";width:22px;height:22px;border-radius:50%;border:1.5px solid var(--ac);color:var(--ac);display:grid;place-items:center;font-size:.7rem;flex:none}
+.about p{color:var(--mu)}
+.faqvip{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+details{border-bottom:1px solid var(--ln)}
+summary{cursor:pointer;list-style:none;padding:18px 0;font-weight:600;display:flex;justify-content:space-between;gap:12px;min-height:56px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"⌄";color:var(--mu)}
+details[open] summary::after{transform:rotate(180deg)}
+details p{color:var(--mu);padding:0 0 18px}
+.vip{background:linear-gradient(135deg,#b6f23c,#5fd62f);color:#0a0c05;border-radius:20px;padding:34px}
+.vip h2{margin:0 0 10px}
+.vip p{font-weight:600;max-width:36ch}
+.vip form{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.vip input{flex:1 1 200px;min-height:50px;border-radius:12px;border:1px solid rgba(0,0,0,.25);background:rgba(255,255,255,.35);padding:0 16px;font:inherit;color:#0a0c05}
+.vip input::placeholder{color:#2e3a14}
+.vip button{background:#0a0a0a;color:#fff;border-radius:12px;padding:0 24px;min-height:50px;font-weight:700}
+.vip small{display:block;margin-top:10px;font-weight:600}
+footer{border-top:1px solid var(--ln);padding:36px 0;color:var(--mu);font-size:.9rem}
+footer .w{display:flex;flex-wrap:wrap;gap:14px 30px;justify-content:space-between}
+footer a{color:var(--ac);text-decoration:underline}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:80;opacity:0;pointer-events:none;transition:opacity .2s}
+.ov.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--bg2);border-left:1px solid var(--ln);z-index:90;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--ln)}
+.dh h2{font-size:1.7rem}
+.dh button{width:44px;height:44px;font-size:1.4rem;border-radius:10px}
+.dl{flex:1;overflow:auto;padding:8px 20px}
+.it{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--ln)}
+.it .th{width:64px;height:64px;border-radius:10px;background:#16171a;display:grid;place-items:center}
+.it .th svg{width:70%;height:70%}
+.it b{display:block;font-size:.92rem;line-height:1.3}
+.q{display:inline-flex;align-items:center;gap:4px;margin-top:6px}
+.q button{width:36px;height:36px;border:1px solid var(--ln);border-radius:8px}
+.q span{min-width:26px;text-align:center}
+.it .rm{color:var(--mu);font-size:.78rem;text-decoration:underline;padding:8px 0}
+.df{padding:18px 20px;border-top:1px solid var(--ln)}
+.tot{display:flex;justify-content:space-between;font-weight:700;font-size:1.1rem;margin-bottom:14px}
+.df .btn{width:100%}
+.df small{display:block;margin-top:10px;color:var(--mu);text-align:center}
+.cempty{text-align:center;color:var(--mu);padding:50px 0}
+.wafab{position:fixed;right:16px;bottom:16px;z-index:60;width:56px;height:56px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+.wafab svg{width:28px;height:28px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);background:#fff;color:#0a0a0a;border-radius:12px;padding:12px 18px;font-weight:600;font-size:.92rem;z-index:100;opacity:0;pointer-events:none;transition:.25s;max-width:calc(100% - 32px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,1fr)}.hero,.cats,.about,.faqvip{grid-template-columns:1fr}.hero{padding-top:36px}.menubtn{display:grid}nav.menu{position:absolute;left:0;right:0;top:68px;background:var(--bg);border-bottom:1px solid var(--ln);display:none}nav.menu.on{display:block}nav.menu ul{flex-direction:column;padding:8px 16px}nav.menu a{padding:14px 10px}header.nav .w{position:relative}.cpanel{aspect-ratio:1}}
+@media(max-width:520px){.grid{gap:12px}.pinfo{flex-direction:column;gap:4px}.price{text-align:left}.sec{padding:44px 0}.hero h1 span{-webkit-text-stroke-width:1.5px}.vip{padding:24px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body id="topo">
+<div class="top">Modelo de demonstração · dados fictícios · produtos, preços e condições são exemplos <a href="../lojaprodutos.html">&larr; Voltar ao modelo da LJJ Web</a></div>
+<header class="nav"><div class="w">
+<a class="logo" href="#topo" aria-label="LJJModas, início"><i aria-hidden="true">LJ</i>LJJModas</a>
+<nav class="menu" id="menu" aria-label="Categorias"><ul>
+<li><a href="#loja" data-cat="todos" class="on">Loja</a></li>
+<li><a href="#loja" data-cat="tenis">Tênis</a></li>
+<li><a href="#loja" data-cat="frio">Blusas de frio</a></li>
+<li><a href="#loja" data-cat="jaquetas">Jaquetas</a></li>
+<li><a href="#loja" data-cat="time">Camisas de time</a></li>
+<li><a href="#loja" data-cat="camisetas">Camisetas</a></li>
+</ul></nav>
+<div class="ic">
+<button type="button" id="bsearch" aria-label="Buscar produtos" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+<button type="button" id="bfav" aria-label="Ver favoritos"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9Z"/></svg><span class="cnt" id="cfav" hidden>0</span></button>
+<button type="button" id="bcart" aria-label="Abrir carrinho"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><span class="cnt" id="ccart" hidden>0</span></button>
+<button type="button" class="menubtn" id="bmenu" aria-label="Abrir menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div></div></header>
+<div class="search" id="search"><div class="w"><input type="search" id="q" placeholder="Buscar por nome ou categoria" aria-label="Buscar produtos"></div></div>
+
+<main>
+<section class="w hero">
+<div>
+<span class="pill">Coleção inverno 26 no ar</span>
+<h1>Vista a rua. <span>Domine a cena.</span></h1>
+<p class="lead">Tênis, blusas de frio, jaquetas e camisas de time em uma vitrine de exemplo. Este é um ambiente de demonstração: nada aqui é vendido de verdade.</p>
+<div class="cta"><a class="btn pri" href="#loja">Comprar agora &rarr;</a><a class="btn out" href="#loja" data-cat="tenis">Ver tênis</a></div>
+<div class="drop"><span class="mono">Próximo drop (exemplo)</span>
+<div class="cd" id="cd" aria-live="off"><div><b id="cdd">00</b><small>DIAS</small></div><div><b id="cdh">00</b><small>HORAS</small></div><div><b id="cdm">00</b><small>MIN</small></div><div><b id="cds">00</b><small>SEG</small></div></div></div>
+</div>
+<div class="herop"><img src="../img/ljjmodas-demo-hero.webp" width="760" height="670" alt="Modelo de jaqueta puffer preta em cenário urbano noturno (imagem ilustrativa)" fetchpriority="high"></div>
+</section>
+
+<section class="sec" id="estilo"><div class="w">
+<span class="mono">Categorias</span>
+<h2>Escolha seu estilo</h2>
+<div class="cats">
+<div class="cl" id="cl"></div>
+<div class="cpanel" aria-hidden="true"><svg id="cp" viewBox="0 0 100 100"></svg></div>
+</div></div></section>
+
+<section class="sec" id="loja" style="padding-top:20px"><div class="w">
+<span class="mono">Vitrine · itens de exemplo</span>
+<h2>Destaques da coleção</h2>
+<div class="fil" id="fil" role="group" aria-label="Filtrar por categoria"></div>
+<div class="grid" id="grid" aria-live="polite"></div>
+</div></section>
+
+<section class="sec" id="sobre"><div class="w about">
+<div><span class="mono">Sobre a loja (texto de exemplo)</span>
+<h2>Streetwear com padrão de grife.</h2>
+<p>Esta seção mostra onde uma loja real conta sua história e seus diferenciais. Os itens abaixo são exemplos editáveis.</p>
+<ul><li>Tecidos pesados e duráveis</li><li>Correntes em aço antialérgico</li><li>Camisas de time sob encomenda</li><li>Atendimento humano no WhatsApp</li></ul></div>
+<div class="cpanel" aria-hidden="true" style="aspect-ratio:1.2"><svg viewBox="0 0 100 100" id="cp2"></svg></div>
+</div></section>
+
+<section class="sec" id="faq"><div class="w faqvip">
+<div><h2>Dúvidas frequentes</h2>
+<details><summary>Qual o prazo de entrega?</summary><p>Exemplo de resposta: em uma loja real, aqui entram prazos e regiões atendidas.</p></details>
+<details><summary>Como funciona a troca?</summary><p>Exemplo de resposta: a política de troca da loja é descrita aqui.</p></details>
+<details><summary>As correntes escurecem?</summary><p>Exemplo de resposta: informações do material de cada produto.</p></details>
+<details><summary>Quais formas de pagamento?</summary><p>Exemplo de resposta: Pix, cartão e outras opções que a loja aceitar.</p></details></div>
+<div class="vip" id="vip"><h2>Entre pra lista VIP</h2><p>Acesso antecipado aos drops. Campo de demonstração: nenhum e-mail é salvo.</p>
+<form id="vf"><label class="mono" for="ve" style="position:absolute;left:-9999px">E-mail</label><input id="ve" type="email" placeholder="seu@email.com" required autocomplete="email"><button type="submit">Quero entrar</button></form>
+<small id="vm" role="status"></small></div>
+</div></section>
+</main>
+
+<footer><div class="w"><span>Página de demonstração criada pela <a href="../index.html">LJJ Web</a>. Marca, produtos, preços e imagens são ilustrativos e não representam uma loja real.</span><a href="../lojaprodutos.html">&larr; Voltar ao modelo</a></div></footer>
+
+<div class="ov" id="ov"></div>
+<aside class="drawer" id="drawer" aria-label="Carrinho" aria-hidden="true">
+<div class="dh"><h2>Seu carrinho</h2><button type="button" id="xc" aria-label="Fechar carrinho">&times;</button></div>
+<div class="dl" id="dl"></div>
+<div class="df"><div class="tot"><span>Total</span><span id="tt">R$ 0,00</span></div>
+<button type="button" class="btn pri" id="fin">Finalizar pedido (demo)</button><small>Demonstração: nenhum pedido ou pagamento é realizado.</small></div>
+</aside>
+<a class="wafab" id="wa" href="#" target="_blank" rel="noopener noreferrer" aria-label="Falar com a LJJ Web no WhatsApp"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232"/></svg></a>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+var d=document;function $(s){return d.querySelector(s)}function $$(s){return Array.prototype.slice.call(d.querySelectorAll(s))}
+var CATS=[{id:"tenis",n:"Tênis",s:"Chunky, runner e cano alto"},{id:"frio",n:"Blusas de frio",s:"Moletons pesados"},{id:"jaquetas",n:"Jaquetas",s:"Puffer e corta-vento"},{id:"time",n:"Camisas de time",s:"Modelos genéricos de exemplo"},{id:"camisetas",n:"Camisetas",s:"Oversized em algodão"},{id:"correntes",n:"Correntes",s:"Aço antialérgico"},{id:"acess",n:"Acessórios",s:"Bonés e complementos"}];
+var ACC="#b6f23c";
+function svg(c,col){col=col||"#2a2d33";var s={
+tenis:'<path d="M12 62c0-8 4-10 10-12l14-18 8 8 14 4c10 2 18 6 18 14v6H12Z" fill="'+col+'" stroke="#e8e8e2" stroke-width="2"/><path d="M12 68h82" stroke="'+ACC+'" stroke-width="5"/>',
+frio:'<path d="M34 18 22 26 8 58l12 5 6-14v34h48V49l6 14 12-5-14-32-12-8c-3 8-8 12-16 12s-13-4-16-12Z" fill="'+col+'" stroke="#e8e8e2" stroke-width="2"/>',
+jaquetas:'<path d="M34 14 18 24 6 60l12 4 6-12v36h52V52l6 12 12-4-12-36-16-10-16 6-16-6Z" fill="'+col+'" stroke="#e8e8e2" stroke-width="2"/><path d="M50 20v66M24 44h52M24 62h52" stroke="'+ACC+'" stroke-width="2" opacity=".8"/>',
+time:'<path d="M32 14 8 28l10 16 10-5v45h44V39l10 5 10-16L68 14c-3 6-9 10-18 10s-15-4-18-10Z" fill="'+col+'" stroke="#e8e8e2" stroke-width="2"/><path d="M38 14c3 6 9 10 12 10s9-4 12-10" fill="none" stroke="'+ACC+'" stroke-width="4"/>',
+camisetas:'<path d="M32 14 8 26l8 18 12-5v47h44V39l12 5 8-18L68 14c-3 6-9 9-18 9s-15-3-18-9Z" fill="'+col+'" stroke="#e8e8e2" stroke-width="2"/>',
+correntes:'<path d="M20 16c-6 30 8 52 30 52S76 46 70 16" transform="translate(5 0)" fill="none" stroke="#d8d8d2" stroke-width="5" stroke-dasharray="7 3" stroke-linecap="round"/><circle cx="55" cy="74" r="9" fill="'+col+'" stroke="'+ACC+'" stroke-width="2.5"/>',
+acess:'<path d="M14 60c0-22 16-34 36-34s36 12 36 34Z" fill="'+col+'" stroke="#e8e8e2" stroke-width="2"/><path d="M10 62h60c14 0 24 2 24 8H10Z" fill="'+col+'" stroke="#e8e8e2" stroke-width="2"/><circle cx="50" cy="44" r="4" fill="'+ACC+'"/>'};
+return '<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">'+s[c]+'</svg>'}
+var P=[
+{id:1,c:"tenis",n:"Tênis Alpha High",p:649.9,o:799.9,col:"#e9e9e4"},
+{id:2,c:"tenis",n:"Tênis Runner Noir",p:539.9,col:"#1a1b1e"},
+{id:3,c:"frio",n:"Moletom Heavy 01",p:389.9,col:"#202226"},
+{id:4,c:"jaquetas",n:"Jaqueta Puffer Noir",p:899.9,o:1099.9,col:"#15161a"},
+{id:5,c:"time",n:"Camisa Retrô Clássica",p:279.9,col:"#d9b82a",b:"Retrô"},
+{id:6,c:"camisetas",n:"Camiseta Oversized Pulse",p:189.9,col:"#d8d4c8"},
+{id:7,c:"correntes",n:"Corrente Cubana Aço",p:249.9,col:"#2a2d33",b:"Não escurece"},
+{id:8,c:"acess",n:"Boné Snapback Pulse",p:159.9,col:"#17181b"}];
+var cat="todos",term="",favOnly=false,fav=load("ljjm_fav"),cart=load("ljjm_cart");
+function load(k){try{return JSON.parse(localStorage.getItem(k))||{}}catch(e){return {}}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function brl(v){return "R$ "+v.toFixed(2).replace(".",",").replace(/\B(?=(\d{3})+(?!\d))/g,".")}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function catName(id){for(var i=0;i<CATS.length;i++)if(CATS[i].id===id)return CATS[i].n}
+var toastT;function toast(m){var t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove("on")},2600)}
+/* categorias */
+$("#cl").innerHTML=CATS.map(function(c,i){return '<a href="#loja" data-cat="'+c.id+'"><span class="mono">0'+(i+1)+'</span><span><b>'+c.n+'</b><small>'+c.s+'</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>'}).join("");
+$("#cp").innerHTML=svg("correntes");$("#cp2").innerHTML=svg("jaquetas","#1a1b1e");
+var fb=[["todos","Todos"]].concat(CATS.map(function(c){return [c.id,c.n]}));
+function renderFil(){$("#fil").innerHTML=fb.map(function(f){return '<button type="button" data-f="'+f[0]+'" class="'+(!favOnly&&cat===f[0]?"on":"")+'" aria-pressed="'+(!favOnly&&cat===f[0])+'">'+f[1]+'</button>'}).join("")+'<button type="button" data-f="fav" class="'+(favOnly?"on":"")+'" aria-pressed="'+favOnly+'">Favoritos</button>'}
+function renderGrid(){var t=term.toLowerCase();
+var l=P.filter(function(p){return (favOnly?fav[p.id]:(cat==="todos"||p.c===cat))&&(!t||(p.n+" "+catName(p.c)).toLowerCase().indexOf(t)>-1)});
+$("#grid").innerHTML=l.length?l.map(function(p){return '<article class="p"><div class="pimg">'+(p.b?'<span class="badge">'+p.b+'</span>':'')+'<button type="button" class="fav'+(fav[p.id]?" on":"")+'" data-fav="'+p.id+'" aria-label="'+(fav[p.id]?"Remover dos favoritos: ":"Favoritar: ")+esc(p.n)+'" aria-pressed="'+(!!fav[p.id])+'"><span><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9Z"/></svg></span></button>'+svg(p.c,p.col)+'</div><div class="pinfo"><div><span class="mono">'+catName(p.c)+'</span><h3>'+esc(p.n)+'</h3></div><div class="price">'+brl(p.p)+(p.o?'<s>'+brl(p.o)+'</s>':'')+'</div></div><button type="button" class="add" data-add="'+p.id+'">Adicionar ao carrinho</button></article>'}).join(""):'<p class="empty">'+(favOnly?"Você ainda não favoritou nenhum item.":"Nenhum produto encontrado.")+'</p>'}
+function setCat(c){cat=c;favOnly=false;$$("nav.menu a").forEach(function(a){a.classList.toggle("on",a.getAttribute("data-cat")===c)});renderFil();renderGrid()}
+function counts(){var nf=Object.keys(fav).filter(function(k){return fav[k]}).length,nc=0;for(var k in cart)nc+=cart[k];
+var a=$("#cfav"),b=$("#ccart");a.textContent=nf;a.hidden=!nf;b.textContent=nc;b.hidden=!nc}
+function renderCart(){var ids=Object.keys(cart).filter(function(k){return cart[k]>0}),tot=0;
+$("#dl").innerHTML=ids.length?ids.map(function(k){var p=P.filter(function(x){return x.id==k})[0];tot+=p.p*cart[k];return '<div class="it"><div class="th">'+svg(p.c,p.col)+'</div><div><b>'+esc(p.n)+'</b><span class="mono">'+brl(p.p)+'</span><div class="q"><button type="button" data-q="-1" data-id="'+p.id+'" aria-label="Diminuir quantidade">&minus;</button><span>'+cart[k]+'</span><button type="button" data-q="1" data-id="'+p.id+'" aria-label="Aumentar quantidade">+</button></div></div><button type="button" class="rm" data-rm="'+p.id+'">Remover</button></div>'}).join(""):'<p class="cempty">Seu carrinho está vazio.</p>';
+$("#tt").textContent=brl(tot);counts();save("ljjm_cart",cart)}
+function openCart(o){$("#drawer").classList.toggle("on",o);$("#ov").classList.toggle("on",o);$("#drawer").setAttribute("aria-hidden",!o);if(o)$("#xc").focus()}
+d.addEventListener("click",function(e){var t=e.target,x;
+if(x=t.closest("[data-cat]")){setCat(x.getAttribute("data-cat"));$("#menu").classList.remove("on");var s=$("#loja");if(x.getAttribute("href")!=="#loja")e.preventDefault()}
+if(x=t.closest("[data-f]")){var f=x.getAttribute("data-f");if(f==="fav"){favOnly=true;renderFil();renderGrid()}else setCat(f)}
+if(x=t.closest("[data-fav]")){var id=x.getAttribute("data-fav");fav[id]=!fav[id];save("ljjm_fav",fav);toast(fav[id]?"Adicionado aos favoritos":"Removido dos favoritos");renderGrid();counts()}
+if(x=t.closest("[data-add]")){var i=x.getAttribute("data-add");cart[i]=(cart[i]||0)+1;renderCart();toast("Adicionado ao carrinho")}
+if(x=t.closest("[data-q]")){var j=x.getAttribute("data-id");cart[j]=Math.max(0,(cart[j]||0)+parseInt(x.getAttribute("data-q"),10));renderCart()}
+if(x=t.closest("[data-rm]")){cart[x.getAttribute("data-rm")]=0;renderCart()}
+});
+$("#bcart").addEventListener("click",function(){openCart(true)});$("#xc").addEventListener("click",function(){openCart(false)});$("#ov").addEventListener("click",function(){openCart(false)});
+d.addEventListener("keydown",function(e){if(e.key==="Escape")openCart(false)});
+$("#bfav").addEventListener("click",function(){favOnly=true;renderFil();renderGrid();$("#loja").scrollIntoView({behavior:"smooth"})});
+$("#bsearch").addEventListener("click",function(){var s=$("#search"),o=!s.classList.contains("on");s.classList.toggle("on",o);this.setAttribute("aria-expanded",o);if(o)$("#q").focus()});
+$("#q").addEventListener("input",function(){term=this.value;renderGrid();if(term)$("#loja").scrollIntoView({behavior:"smooth"})});
+$("#bmenu").addEventListener("click",function(){var m=$("#menu"),o=!m.classList.contains("on");m.classList.toggle("on",o);this.setAttribute("aria-expanded",o)});
+$("#fin").addEventListener("click",function(){var n=0;for(var k in cart)n+=cart[k];toast(n?"Demonstração: em uma loja real, o pedido seguiria para pagamento ou WhatsApp.":"Adicione um item ao carrinho primeiro.")});
+$("#vf").addEventListener("submit",function(e){e.preventDefault();$("#vm").textContent="Demonstração: o cadastro não é enviado nem salvo.";this.reset()});
+$("#wa").href="https://wa.me/5517996356867?text="+encodeURIComponent("Olá! Vi o modelo de loja de moda (LJJModas) da LJJ Web e quero uma loja assim.");
+/* contagem regressiva: próximo sábado às 20h (exemplo) */
+function nextDrop(){var n=new Date(),t=new Date(n.getFullYear(),n.getMonth(),n.getDate(),20,0,0);var add=(6-n.getDay()+7)%7;t.setDate(t.getDate()+add);if(t<=n)t.setDate(t.getDate()+7);return t}
+var target=nextDrop();function p2(v){return (v<10?"0":"")+v}
+function tick(){var s=Math.max(0,Math.floor((target-new Date())/1000));if(s===0)target=nextDrop();$("#cdd").textContent=p2(Math.floor(s/86400));$("#cdh").textContent=p2(Math.floor(s%86400/3600));$("#cdm").textContent=p2(Math.floor(s%3600/60));$("#cds").textContent=p2(s%60)}
+tick();setInterval(tick,1000);
+renderFil();renderGrid();renderCart();
+})();
+</script>
+</body>
+</html>
