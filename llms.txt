@@ -48,7 +48,7 @@ Os valores não ficam públicos: o orçamento é combinado pelo WhatsApp, confor
 - [Farmácia digital (LJJSaudeParaTodos)](https://ljjweb.netlify.app/ljjsaudeparatodos.html) (demo: https://id-preview--4962ae56-8be1-44aa-85f1-a741d6faf1ab.lovable.app/)
 
 ## Todos os modelos
-- [Loja de produtos](https://ljjweb.netlify.app/lojaprodutos.html): Veja um modelo de site de vendas para loja de produtos (exemplo: tênis): vitrine, contatos e design responsivo, feito pela LJJ Web.
+- [LJJModas (loja de moda)](https://ljjweb.netlify.app/lojaprodutos.html): Loja de streetwear com vitrine de produtos, categorias interativas, contagem para lançamentos, lista VIP e carrinho. Demo por LJJ Web.
 - [Cartão de visita digital](https://ljjweb.netlify.app/cardprofile.html): Modelo de cartão de visita digital para empresas, lojas e prestadores de serviços: contatos, logotipo e links em uma página só. Por LJJ Web.
 - [Divulgação de esportes](https://ljjweb.netlify.app/esporte.html): Modelo de site para profissionais e empresas do setor esportivo divulgarem serviços, eventos e promoções. Design responsivo por LJJ Web.
 - [Loja de celulares premium](https://ljjweb.netlify.app/ljjcelimports.html): LJJCelImports: demonstração interativa de site para loja de celulares premium, com vitrine, sacola e guia de escolha. Valores fictícios. Criado pela LJJ Web.
