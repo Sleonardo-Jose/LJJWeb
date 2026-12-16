@@ -34,6 +34,7 @@ Os valores não ficam públicos: o orçamento é combinado pelo WhatsApp, confor
 - [Loja de celulares premium](https://ljjweb.netlify.app/ljjcelimports.html) (demo: https://ljjweb.netlify.app/demos/ljjcelimports.html)
 - [Jornal / Jornalismo investigativo](https://ljjweb.netlify.app/vertice.html) (demo: https://ljjweb.netlify.app/demos/vertice.html)
 - [Clínica e consultório](https://ljjweb.netlify.app/clinica.html) (demo: https://ljjweb.netlify.app/demos/clinica.html)
+- [Escritório de advocacia premium com chatbot](https://ljjweb.netlify.app/vertice-advocacia.html) (demo: https://ljjweb.netlify.app/demos/vertice-advocacia.html)
 - [Advocacia](https://ljjweb.netlify.app/advocacia.html) (demo: https://ljjweb.netlify.app/demos/advocacia.html)
 - [Restaurante e delivery](https://ljjweb.netlify.app/restaurante.html) (demo: https://ljjweb.netlify.app/demos/restaurante.html)
 - [Salão e barbearia](https://ljjweb.netlify.app/salao.html) (demo: https://ljjweb.netlify.app/demos/salao.html)
@@ -58,6 +59,7 @@ Os valores não ficam públicos: o orçamento é combinado pelo WhatsApp, confor
 - [Loja de computadores](https://ljjweb.netlify.app/vendaPc.html): Modelo de site para lojas de computadores e informática apresentarem produtos e promoções com design moderno e responsivo. Por LJJ Web.
 - [Joalheria](https://ljjweb.netlify.app/joalheria.html): Modelo de site elegante para joalherias apresentarem coleções e serviços personalizados em qualquer dispositivo. Criado pela LJJ Web.
 - [Clínica e consultório](https://ljjweb.netlify.app/clinica.html): Modelo interativo de site para clínicas e consultórios: especialidades, agendamento e dúvidas frequentes. Veja a demonstração ao vivo. Por LJJ Web.
+- [Escritório de advocacia premium com chatbot](https://ljjweb.netlify.app/vertice-advocacia.html): Modelo interativo de site para escritório de advocacia premium (Vértice Advocacia): áreas de atuação em abas, equipe, perguntas frequentes e assistente virtual. Por LJJ Web.
 - [Advocacia](https://ljjweb.netlify.app/advocacia.html): Modelo interativo de site para escritórios de advocacia: áreas de atuação, etapas do atendimento e pedido de consulta. Veja a demonstração. Por LJJ Web.
 - [Restaurante e delivery](https://ljjweb.netlify.app/restaurante.html): Modelo interativo de site para restaurantes e delivery: cardápio com filtro, montagem de pedido e envio pelo WhatsApp. Veja a demonstração. Por LJJ Web.
 - [Salão e barbearia](https://ljjweb.netlify.app/salao.html): Modelo interativo de site para salões e barbearias: serviços, escolha de dia e horário e pedido de agendamento pelo WhatsApp. Veja a demonstração. Por LJJ Web.

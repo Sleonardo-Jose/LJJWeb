@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Vértice Advocacia · Exemplo de site (fictício) | LJJ Web</title>
+<meta name="description" content="Exemplo fictício de site para escritório de advocacia premium com assistente virtual, criado pela LJJ Web.">
+<style>
+:root{--g:#1a4d3e;--gd:#123a2e;--gold:#f9c85b;--goldd:#b8860b;--ink:#17261f;--mut:#5d6b64;--ln:#e4e8e5;--bg:#f6f7f4}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#fff;line-height:1.6;overflow-x:hidden}
+h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",serif;font-weight:500}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.w{max-width:1160px;margin:0 auto;padding:0 20px}
+.notice{background:#fff3cd;color:#5a4300;font-size:13px;text-align:center;padding:7px 12px;font-weight:600}
+.notice a{text-decoration:underline;margin-left:8px}
+.strip{background:var(--g);color:#d9e8e1;font-size:12px;letter-spacing:.14em;text-align:center;padding:9px 12px;text-transform:uppercase}
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--ln)}
+header .w{display:flex;align-items:center;justify-content:space-between;gap:16px;height:78px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo i{width:44px;height:44px;border-radius:10px;background:var(--g);color:var(--gold);display:grid;place-items:center;font:600 26px Georgia,serif;font-style:normal}
+.logo b{display:block;font:600 19px Georgia,serif;letter-spacing:.14em;line-height:1.1}
+.logo small{font-size:10.5px;letter-spacing:.3em;color:var(--mut)}
+nav{display:flex;gap:26px;font-size:15px}
+nav a{padding:6px 0;border-bottom:2px solid transparent}
+nav a:hover{border-color:var(--gold)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:999px;font-weight:700;font-size:14.5px;transition:transform .15s,background .2s}
+.btn:active{transform:scale(.97)}
+.btn.g{background:var(--g);color:#fff}.btn.g:hover{background:var(--gd)}
+.btn.o{border:1.5px solid var(--g);color:var(--g)}
+.btn.y{background:var(--gold);color:var(--gd)}
+.menu{display:none;width:46px;height:46px;border:1px solid var(--ln);border-radius:10px;font-size:22px}
+.hero{padding:70px 0 40px}
+.hero .w{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center}
+.eyebrow{font-size:12px;letter-spacing:.24em;color:var(--goldd);font-weight:700;text-transform:uppercase}
+h1{font-size:clamp(38px,5.6vw,64px);line-height:1.05;margin:16px 0 20px;color:var(--g)}
+h1 em,h2 em{color:var(--goldd);font-style:italic}
+.hero p.lead{font-size:18px;color:var(--mut);max-width:520px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.seals{display:flex;flex-wrap:wrap;gap:22px;margin-top:34px;font-size:13px;color:var(--mut)}
+.seals span{display:flex;align-items:center;gap:8px}
+.seals b{width:30px;height:30px;border-radius:50%;background:var(--bg);border:1px solid var(--ln);display:grid;place-items:center;color:var(--g);font-size:14px}
+.photo{position:relative;border-radius:22px;overflow:hidden;min-height:480px;background:var(--g)}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo .cap{position:absolute;left:18px;bottom:18px;right:18px;background:rgba(18,58,46,.92);color:#fff;border-radius:16px;padding:18px 20px}
+.photo .cap small{font-size:11px;letter-spacing:.2em;color:var(--gold);font-weight:700}
+.photo .cap p{font:500 24px Georgia,serif;margin-top:4px}
+.photo .seal{position:absolute;right:18px;top:18px;max-width:200px;background:#fff;border-radius:14px;padding:12px 14px;font-size:12.5px;color:var(--ink);box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.sectors{border-block:1px solid var(--ln);background:var(--bg);margin-top:30px}
+.sectors .w{display:flex;flex-wrap:wrap;gap:12px 34px;align-items:center;justify-content:center;padding-block:20px;font:500 18px Georgia,serif;color:var(--g)}
+.sectors small{font:700 11px system-ui;letter-spacing:.22em;color:var(--mut)}
+section{padding:84px 0}
+.about .w{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+h2{font-size:clamp(30px,4vw,46px);line-height:1.12;color:var(--g);margin-top:12px}
+.about p{color:var(--mut);font-size:17px;margin-bottom:18px}
+.link{display:inline-block;font-size:13px;letter-spacing:.16em;font-weight:700;color:var(--g);border-bottom:2px solid var(--gold);padding:6px 0;margin-top:6px}
+.areas{background:var(--g);color:#e6f0eb}
+.areas h2{color:#fff}.areas h2 em{color:var(--gold)}
+.areas .eyebrow{color:var(--gold)}
+.tabs{display:grid;grid-template-columns:320px 1fr;gap:40px;margin-top:40px}
+.tl{display:flex;flex-direction:column;gap:6px}
+.tl button{display:flex;gap:14px;text-align:left;padding:15px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.14);font:500 18px Georgia,serif;color:#dbe9e2;min-height:52px}
+.tl button span{color:var(--gold);font:700 13px system-ui;letter-spacing:.1em;padding-top:4px}
+.tl button[aria-selected=true]{background:#fff;color:var(--g);border-color:#fff}
+.tl button[aria-selected=true] span{color:var(--goldd)}
+.tp{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:34px}
+.tp h3{font-size:30px;color:#fff;margin-bottom:12px}
+.tp>p{color:#cfe0d8;max-width:560px}
+.tp ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px 24px;margin:26px 0}
+.tp li{display:flex;gap:10px;font-size:15px}
+.tp li::before{content:"✓";color:var(--gold);font-weight:700}
+.tp .link{color:var(--gold)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:40px}
+.step{border:1px solid var(--ln);border-radius:18px;padding:26px;background:#fff}
+.step b{font:500 40px Georgia,serif;color:var(--gold)}
+.step h3{font-size:22px;color:var(--g);margin:6px 0}
+.step p{font-size:14.5px;color:var(--mut)}
+.team{background:var(--bg)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:36px}
+.pc{background:#fff;border-radius:18px;overflow:hidden;border:1px solid var(--ln)}
+.pc img{width:100%;height:340px;object-fit:cover;object-position:center top;display:block}
+.pc div{padding:18px 20px}
+.pc h3{font-size:22px;color:var(--g)}.pc p{font-size:14px;color:var(--mut)}
+.faq .w{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px}
+details{border-bottom:1px solid var(--ln);padding:6px 0}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:12px;padding:18px 0;font:500 20px Georgia,serif;color:var(--g);min-height:52px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--goldd);font-size:26px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--mut);padding:0 0 18px;max-width:600px}
+.art{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:36px}
+.art article{border:1px solid var(--ln);border-radius:18px;overflow:hidden;background:#fff}
+.art img{width:100%;height:200px;object-fit:cover;display:block}
+.art div{padding:20px}
+.art small{font-size:11px;letter-spacing:.2em;color:var(--goldd);font-weight:700}
+.art h3{font-size:21px;color:var(--g);margin:6px 0}.art p{font-size:14.5px;color:var(--mut)}
+.final{background:var(--g);color:#fff;text-align:center;padding:90px 0}
+.final h2{color:#fff;max-width:780px;margin:12px auto 28px}
+footer{background:var(--gd);color:#b9cfc5;font-size:14px;padding:50px 0 100px}
+footer .w{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:34px}
+footer b{color:#fff;display:block;margin-bottom:8px}
+footer a{display:block;padding:4px 0}
+footer .fine{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.14);padding-top:18px;font-size:12.5px}
+#bot{position:fixed;right:18px;bottom:18px;z-index:80;font-family:system-ui,sans-serif}
+#bot .pill{display:flex;align-items:center;gap:12px;background:var(--g);color:#fff;border-radius:999px;padding:8px 20px 8px 8px;box-shadow:0 10px 30px rgba(0,0,0,.28);text-align:left}
+#bot .pill i{width:44px;height:44px;border-radius:50%;background:var(--gold);display:grid;place-items:center;color:var(--gd);font-style:normal;font-size:20px}
+#bot .pill b{display:block;font-size:14px;line-height:1.2}#bot .pill small{font-size:12px;color:#c9ddd3}
+#panel{display:none;position:absolute;right:0;bottom:70px;width:360px;max-width:calc(100vw - 36px);background:#fff;border-radius:20px;box-shadow:0 18px 50px rgba(0,0,0,.3);overflow:hidden;border:1px solid var(--ln)}
+#panel.on{display:block}
+#panel .ph{background:var(--g);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center}
+#panel .ph b{font:600 17px Georgia,serif}#panel .ph small{display:block;color:#c9ddd3;font-size:12px}
+#panel .ph button{font-size:22px;width:44px;height:44px;margin:-8px -10px -8px 0}
+#log{height:280px;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.m{max-width:86%;padding:10px 13px;border-radius:14px;font-size:14.5px}
+.m.b{background:#fff;border:1px solid var(--ln);align-self:flex-start}
+.m.u{background:var(--g);color:#fff;align-self:flex-end}
+.qs{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px 0}
+.qs button{border:1px solid var(--g);color:var(--g);border-radius:999px;padding:8px 13px;font-size:13px;min-height:40px}
+.qs button:hover{background:var(--g);color:#fff}
+#panel form{display:flex;gap:8px;padding:12px 14px}
+#panel input{flex:1;min-width:0;border:1px solid var(--ln);border-radius:999px;padding:11px 15px;font:inherit;font-size:14.5px}
+#panel form button{background:var(--g);color:#fff;border-radius:999px;padding:0 18px;font-weight:700;min-height:44px}
+#panel .wa{display:flex;justify-content:center;gap:8px;background:#25d366;color:#053b1b;font-weight:700;padding:13px;font-size:14.5px}
+@media(max-width:960px){
+nav,header .btn.g{display:none}.menu{display:block}
+nav.open{display:flex;flex-direction:column;position:absolute;top:78px;left:0;right:0;background:#fff;padding:14px 20px 20px;border-bottom:1px solid var(--ln);gap:4px}
+nav.open a{padding:13px 0;font-size:17px}
+.hero .w,.about .w,.faq .w{grid-template-columns:1fr;gap:34px}
+.hero{padding-top:36px}.photo{min-height:400px}
+.tabs{grid-template-columns:1fr}.tl{flex-direction:row;overflow-x:auto;padding-bottom:6px}
+.tl button{white-space:nowrap}
+.steps{grid-template-columns:1fr 1fr}.cards,.art{grid-template-columns:1fr}
+footer .w{grid-template-columns:1fr}section{padding:60px 0}}
+@media(max-width:560px){.tp{padding:22px}.tp ul{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.strip{font-size:10.5px;letter-spacing:.08em}.logo b{font-size:16px}}
+</style>
+</head>
+<body>
+<div class="notice">Exemplo fictício criado pela LJJ Web. Nomes, equipe e textos são inventados.<a href="https://ljjweb.netlify.app/modelos.html">Ver outros modelos</a></div>
+<div class="strip">Atendimento em todo o Brasil • Seg–Sex, 9h–18h</div>
+<header><div class="w">
+<a class="logo" href="#inicio" aria-label="Vértice Advocacia"><i>V</i><span><b>VÉRTICE</b><small>ADVOCACIA</small></span></a>
+<nav id="nav" aria-label="Principal"><a href="#inicio">Início</a><a href="#escritorio">O Escritório</a><a href="#areas">Áreas de Atuação</a><a href="#equipe">Equipe</a><a href="#insights">Insights</a><a href="#contato">Contato</a></nav>
+<a class="btn g" href="#contato">Agendar conversa ↗</a>
+<button class="menu" id="mb" aria-label="Abrir menu" aria-expanded="false">☰</button>
+</div></header>
+
+<main id="inicio">
+<div class="hero"><div class="w">
+<div>
+<p class="eyebrow">Advocacia consultiva e contenciosa</p>
+<h1>Estratégia jurídica para decisões que <em>não podem esperar.</em></h1>
+<p class="lead">Unimos rigor técnico, visão de negócio e atendimento próximo para proteger empresas, patrimônios e relações.</p>
+<div class="cta"><a class="btn g" href="#contato">Agendar conversa ↗</a><a class="btn o" href="#areas">Conhecer áreas de atuação</a></div>
+<div class="seals"><span><b>✓</b>Atendimento em todo o Brasil</span><span><b>⚖</b>Sigilo e ética profissional</span><span><b>★</b>Equipe sênior</span></div>
+</div>
+<div class="photo"><img src="../img/vertice-adv/hero.webp" alt="Edifícios de vidro vistos de baixo para cima" width="900" height="900">
+<div class="seal">Estratégia que antecipa cenários e protege o que importa.</div>
+<div class="cap"><small>NOSSO COMPROMISSO</small><p>Precisão em cada detalhe.</p></div></div>
+</div></div>
+<div class="sectors"><div class="w"><small>SETORES QUE ATENDEMOS</small><span>Indústria</span><span>Tecnologia</span><span>Saúde</span><span>Serviços</span><span>Famílias empresárias</span></div></div>
+
+<section class="about" id="escritorio"><div class="w">
+<div><p class="eyebrow">O escritório</p><h2>O direito ganha valor quando se conecta ao que realmente move <em>pessoas e negócios.</em></h2></div>
+<div><p>Na Vértice, cada trabalho começa pela escuta. Entendemos o contexto, os objetivos e os riscos antes de propor qualquer caminho.</p><p>O resultado é uma advocacia mais útil: técnica sem excessos, presente sem ruído e comprometida com decisões sustentáveis.</p><a class="link" href="#metodo">NOSSA FORMA DE ATUAR →</a></div>
+</div></section>
+
+<section class="areas" id="areas"><div class="w">
+<p class="eyebrow">Áreas de atuação</p><h2>Conhecimento que se conecta ao <em>seu cenário.</em></h2>
+<div class="tabs">
+<div class="tl" role="tablist" aria-label="Áreas de atuação" id="tl"></div>
+<div class="tp" role="tabpanel" id="tp" aria-live="polite"></div>
+</div></div></section>
+
+<section id="metodo"><div class="w">
+<p class="eyebrow">Método de trabalho</p><h2>Clareza do primeiro contato ao <em>próximo passo.</em></h2>
+<div class="steps">
+<div class="step"><b>01</b><h3>Escuta</h3><p>Entendemos o contexto, os objetivos e as preocupações antes de qualquer proposta.</p></div>
+<div class="step"><b>02</b><h3>Diagnóstico</h3><p>Mapeamos riscos, prazos e alternativas com linguagem direta.</p></div>
+<div class="step"><b>03</b><h3>Estratégia</h3><p>Definimos o caminho mais seguro e sustentável, com responsáveis e etapas claras.</p></div>
+<div class="step"><b>04</b><h3>Acompanhamento</h3><p>Mantemos você informado a cada movimento, sem ruído e sem surpresas.</p></div>
+</div></div></section>
+
+<section class="team" id="equipe"><div class="w">
+<div class="head"><div><p class="eyebrow">Nossa equipe</p><h2>Diferentes olhares. <em>Um mesmo padrão.</em></h2></div><a class="link" href="#contato">CONHEÇA A EQUIPE →</a></div>
+<div class="cards">
+<div class="pc"><img src="../img/vertice-adv/helena.webp" alt="Retrato de Helena Valadares" loading="lazy"><div><h3>Helena Valadares</h3><p>Sócia-fundadora · Empresarial e Societário</p></div></div>
+<div class="pc"><img src="../img/vertice-adv/rafael.webp" alt="Retrato de Rafael Menezes" loading="lazy"><div><h3>Rafael Menezes</h3><p>Sócio · Contencioso e Arbitragem</p></div></div>
+<div class="pc"><img src="../img/vertice-adv/clara.webp" alt="Retrato de Clara Nogueira" loading="lazy"><div><h3>Clara Nogueira</h3><p>Sócia · Patrimônio e Sucessões</p></div></div>
+</div></div></section>
+
+<section class="faq"><div class="w">
+<div><p class="eyebrow">Perguntas frequentes</p><h2>Dúvidas <em>comuns.</em></h2><p style="color:var(--mut);margin:16px 0 22px">Não encontrou o que procurava? Nosso assistente responde na hora.</p><button class="btn g" id="askbot">PERGUNTAR AO ASSISTENTE</button></div>
+<div>
+<details open><summary>Como funciona a primeira conversa?</summary><p>É um contato inicial para entender seu caso, sem compromisso. Ouvimos o contexto, indicamos os caminhos possíveis e explicamos os próximos passos.</p></details>
+<details><summary>O atendimento pode ser realizado on-line?</summary><p>Sim. Atendemos clientes em todo o Brasil por videoconferência, telefone e WhatsApp, com a mesma qualidade do atendimento presencial.</p></details>
+<details><summary>Como são definidos os honorários?</summary><p>Depois do diagnóstico, apresentamos uma proposta por escrito, adequada ao tipo de trabalho. Este é um exemplo fictício: valores não são informados aqui.</p></details>
+<details><summary>Quais informações devo levar para o primeiro contato?</summary><p>Um resumo do caso e, se tiver, contratos, notificações ou documentos relacionados. Não é preciso organizar tudo antes: ajudamos nisso.</p></details>
+</div></div></section>
+
+<section id="insights"><div class="w">
+<div class="head"><div><p class="eyebrow">Insights</p><h2>Informação para <em>decidir melhor.</em></h2></div><a class="link" href="#insights">TODOS OS ARTIGOS →</a></div>
+<div class="art">
+<article><img src="../img/vertice-adv/art1.webp" alt="Mãos digitando em um notebook" loading="lazy"><div><small>CONTRATOS</small><h3>Cláusulas que merecem atenção antes de assinar</h3><p>Pontos de um contrato que costumam gerar dúvidas depois.</p></div></article>
+<article><img src="../img/vertice-adv/art2.webp" alt="Equipe reunida em volta de uma mesa" loading="lazy"><div><small>EMPRESARIAL</small><h3>Acordo de sócios: quando fazer e o que prever</h3><p>Como organizar expectativas antes que virem conflito.</p></div></article>
+<article><img src="../img/vertice-adv/art3.webp" alt="Pessoas trabalhando em escritório moderno" loading="lazy"><div><small>PATRIMÔNIO</small><h3>Planejamento sucessório em famílias empresárias</h3><p>Um olhar prático sobre continuidade e proteção.</p></div></article>
+</div></div></section>
+
+<section class="final" id="contato"><div class="w">
+<p class="eyebrow" style="color:var(--gold)">Contato</p>
+<h2>Toda boa estratégia começa com uma conversa <em>bem conduzida.</em></h2>
+<a class="btn y" href="https://wa.me/5517996356867?text=Ol%C3%A1!%20Vi%20o%20exemplo%20de%20site%20para%20advocacia%20da%20LJJ%20Web." target="_blank" rel="noopener">Agendar conversa ↗</a>
+</div></section>
+</main>
+
+<footer><div class="w">
+<div><b class="serif" style="font-size:20px;letter-spacing:.14em">VÉRTICE ADVOCACIA</b>Exemplo fictício de site para escritório de advocacia, criado pela LJJ Web. Nenhuma informação aqui é real.</div>
+<div><b>Navegação</b><a href="#escritorio">O Escritório</a><a href="#areas">Áreas de Atuação</a><a href="#equipe">Equipe</a><a href="#insights">Insights</a></div>
+<div><b>Atendimento</b><span>Seg–Sex, 9h–18h</span><a href="https://wa.me/5517996356867" target="_blank" rel="noopener">WhatsApp (17) 99635-6867</a></div>
+<p class="fine">© Exemplo de demonstração · Fotos: Unsplash (uso livre) · Site-modelo por LJJ Web</p>
+</div></footer>
+
+<div id="bot">
+<div id="panel" role="dialog" aria-label="Assistente virtual">
+<div class="ph"><div><b>Assistente virtual</b><small>Respostas de exemplo</small></div><button id="x" aria-label="Fechar">×</button></div>
+<div id="log" aria-live="polite"><div class="m b">Olá! Sou o assistente virtual da Vértice (exemplo). Escolha um tema ou escreva sua dúvida.</div></div>
+<div class="qs" id="qs"></div>
+<form id="f"><input id="in" placeholder="Escreva sua pergunta" aria-label="Sua pergunta"><button>Enviar</button></form>
+<a class="wa" href="https://wa.me/5517996356867?text=Ol%C3%A1!%20Gostaria%20de%20falar%20com%20a%20equipe." target="_blank" rel="noopener">Falar pelo WhatsApp</a>
+</div>
+<button class="pill" id="open" aria-expanded="false"><i>✦</i><span><b>Como podemos ajudar?</b><small>Assistente virtual</small></span></button>
+</div>
+
+<script>
+const AR=[
+["Empresarial","Apoiamos sócios, conselhos e lideranças na estruturação de decisões, operações e relações societárias com visão de negócio e rigor técnico.",["Constituição e reorganização de sociedades","Acordos de sócios e governança corporativa","Operações societárias e due diligence","Assessoria jurídica recorrente"]],
+["Contratos","Elaboramos e revisamos contratos para que as regras do negócio fiquem claras, equilibradas e seguras para todos os lados.",["Contratos comerciais e de prestação de serviços","Revisão e negociação de cláusulas","Contratos de tecnologia e dados","Gestão de riscos contratuais"]],
+["Tributário","Ajudamos a entender o impacto fiscal das decisões e a manter a operação em conformidade, com planejamento responsável.",["Consultoria e planejamento tributário","Revisão de enquadramentos","Defesas em autuações","Recuperação de valores pagos a maior"]],
+["Trabalhista","Orientamos empresas na prevenção de conflitos e na condução de questões trabalhistas com postura firme e humana.",["Consultivo trabalhista preventivo","Políticas internas e compliance","Negociações e acordos coletivos","Defesa em ações trabalhistas"]],
+["Patrimônio & Sucessões","Planejamos a proteção e a continuidade do patrimônio da família e da empresa, com sensibilidade e discrição.",["Planejamento sucessório","Holdings patrimoniais e familiares","Inventários e partilhas","Protocolos de família"]],
+["Disputas","Atuamos em conflitos complexos, judiciais ou arbitrais, com estratégia clara e comunicação transparente em cada etapa.",["Contencioso cível e empresarial","Arbitragem e mediação","Cobrança e recuperação de créditos","Gestão estratégica de crises"]]];
+const tl=document.getElementById('tl'),tp=document.getElementById('tp');
+function show(i){[...tl.children].forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});
+const a=AR[i];tp.innerHTML='<h3>'+a[0]+'</h3><p>'+a[1]+'</p><ul>'+a[2].map(s=>'<li>'+s+'</li>').join('')+'</ul><a class="link" href="#contato">CONVERSAR SOBRE ESTE TEMA →</a>'}
+AR.forEach((a,i)=>{const b=document.createElement('button');b.setAttribute('role','tab');b.innerHTML='<span>0'+(i+1)+'</span>'+a[0];b.onclick=()=>show(i);
+b.onkeydown=e=>{if(e.key==='ArrowDown'||e.key==='ArrowRight'){const n=(i+1)%6;show(n);tl.children[n].focus()}if(e.key==='ArrowUp'||e.key==='ArrowLeft'){const n=(i+5)%6;show(n);tl.children[n].focus()}};tl.appendChild(b)});
+show(0);
+const mb=document.getElementById('mb'),nav=document.getElementById('nav');
+mb.onclick=()=>{const o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o)};
+nav.querySelectorAll('a').forEach(a=>a.onclick=()=>{nav.classList.remove('open');mb.setAttribute('aria-expanded',false)});
+const P=document.getElementById('panel'),log=document.getElementById('log'),op=document.getElementById('open');
+function tog(v){const o=v===undefined?!P.classList.contains('on'):v;P.classList.toggle('on',o);op.setAttribute('aria-expanded',o);if(o)document.getElementById('in').focus()}
+op.onclick=()=>tog();document.getElementById('x').onclick=()=>tog(false);document.getElementById('askbot').onclick=()=>tog(true);
+const R=[[/honor|valor|pre[cç]o|custa/,"Os honorários são definidos depois do diagnóstico, com proposta por escrito. Neste exemplo não há valores reais."],
+[/on-?line|video|remot|distan/,"Sim, atendemos em todo o Brasil por videoconferência, telefone e WhatsApp."],
+[/primeira|conversa|consulta|agendar/,"A primeira conversa é um contato inicial para entender seu caso e indicar os próximos passos. Quer agendar pelo WhatsApp?"],
+[/empresa|societ|s[oó]cio/,"Na área Empresarial apoiamos sócios e lideranças em governança, acordos e operações societárias."],
+[/contrat/,"Elaboramos e revisamos contratos comerciais, de serviços e de tecnologia, com foco em clareza e segurança."],
+[/tribut|imposto|fiscal/,"Na área Tributária atuamos em planejamento, conformidade e defesas em autuações."],
+[/trabalh|funcion|clt/,"Orientamos empresas na prevenção de conflitos trabalhistas e na defesa em ações."],
+[/heran|sucess|invent|patrim|fam[ií]lia/,"Em Patrimônio & Sucessões fazemos planejamento sucessório, holdings familiares e inventários."],
+[/disput|process|arbitr|judicial/,"Atuamos em disputas judiciais e arbitrais com estratégia clara e comunicação transparente."],
+[/hor[aá]rio|atend|quando/,"Atendemos de segunda a sexta, das 9h às 18h, em todo o Brasil."]];
+function say(t,c){const d=document.createElement('div');d.className='m '+c;d.textContent=t;log.appendChild(d);log.scrollTop=log.scrollHeight}
+function ask(q){say(q,'u');const n=q.toLowerCase();const r=R.find(x=>x[0].test(n));setTimeout(()=>say(r?r[1]:"Não tenho essa resposta neste exemplo. Para um caso real, fale com a equipe pelo botão do WhatsApp abaixo.",'b'),350)}
+const qs=document.getElementById('qs');["Como funciona a primeira conversa?","Atendimento on-line?","Como são os honorários?","Áreas de atuação"].forEach(q=>{const b=document.createElement('button');b.textContent=q;b.onclick=()=>ask(q==="Áreas de atuação"?"Quais áreas, empresarial, contratos, tributário, trabalhista, sucessões, disputas?":q);qs.appendChild(b)});
+document.getElementById('f').onsubmit=e=>{e.preventDefault();const i=document.getElementById('in');if(i.value.trim()){ask(i.value.trim());i.value=''}};
+</script>
+</body>
+</html>
