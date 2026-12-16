@@ -29,6 +29,8 @@ Os valores não ficam públicos: o orçamento é combinado pelo WhatsApp, confor
 - [Contato e orçamento](https://ljjweb.netlify.app/contato.html)
 
 ## Cases e exemplos (ambientes demonstrativos, com dados fictícios)
+- [Loja de celulares premium](https://ljjweb.netlify.app/ljjcelimports.html) (demo: https://ljjweb.netlify.app/demos/ljjcelimports.html)
+- [Jornal / Jornalismo investigativo](https://ljjweb.netlify.app/vertice.html) (demo: https://ljjweb.netlify.app/demos/vertice.html)
 - [Clínica e consultório](https://ljjweb.netlify.app/clinica.html) (demo: https://ljjweb.netlify.app/demos/clinica.html)
 - [Advocacia](https://ljjweb.netlify.app/advocacia.html) (demo: https://ljjweb.netlify.app/demos/advocacia.html)
 - [Restaurante e delivery](https://ljjweb.netlify.app/restaurante.html) (demo: https://ljjweb.netlify.app/demos/restaurante.html)
@@ -40,14 +42,18 @@ Os valores não ficam públicos: o orçamento é combinado pelo WhatsApp, confor
 - [Site para imobiliária de alto padrão (LJJImobiliaria)](https://ljjweb.netlify.app/ljjimobiliaria.html) (demo: https://ljjweb.netlify.app/demos/ljjimobiliaria.html)
 - [Site de delivery para lanchonete (LJJLanchonete)](https://ljjweb.netlify.app/ljjlanchonete.html) (demo: https://ljjweb.netlify.app/demos/ljjlanchonete.html)
 - [Painel de gestão para barbearia (LJJBarberShop)](https://ljjweb.netlify.app/ljjbarbershop.html) (demo: https://ljjweb.netlify.app/demos/ljjbarbershop.html)
+- [Site de clínica com chatbot (LJJAtende)](https://ljjweb.netlify.app/ljjatende.html) (demo: https://ljjweb.netlify.app/demos/ljjatende.html)
+- [Agendamento online para salão e clínica (LJJAgenda)](https://ljjweb.netlify.app/ljjagenda.html) (demo: https://ljjweb.netlify.app/demos/ljjagenda.html)
+- [Central de atendimento WhatsApp para equipes (LJJCentral)](https://ljjweb.netlify.app/ljjcentral.html) (demo: https://ljjweb.netlify.app/demos/ljjcentral.html)
+- [Farmácia digital (LJJSaudeParaTodos)](https://ljjweb.netlify.app/ljjsaudeparatodos.html) (demo: https://id-preview--4962ae56-8be1-44aa-85f1-a741d6faf1ab.lovable.app/)
 
 ## Todos os modelos
 - [Loja de produtos](https://ljjweb.netlify.app/lojaprodutos.html): Veja um modelo de site de vendas para loja de produtos (exemplo: tênis): vitrine, contatos e design responsivo, feito pela LJJ Web.
 - [Cartão de visita digital](https://ljjweb.netlify.app/cardprofile.html): Modelo de cartão de visita digital para empresas, lojas e prestadores de serviços: contatos, logotipo e links em uma página só. Por LJJ Web.
 - [Divulgação de esportes](https://ljjweb.netlify.app/esporte.html): Modelo de site para profissionais e empresas do setor esportivo divulgarem serviços, eventos e promoções. Design responsivo por LJJ Web.
-- [Loja de eletrônicos](https://ljjweb.netlify.app/eletronico.html): Modelo de site para lojas de eletrônicos destacarem produtos, promoções e serviços com design moderno e responsivo. Criado pela LJJ Web.
+- [Loja de celulares premium](https://ljjweb.netlify.app/ljjcelimports.html): LJJCelImports: demonstração interativa de site para loja de celulares premium, com vitrine, sacola e guia de escolha. Valores fictícios. Criado pela LJJ Web.
+- [Jornal / Jornalismo investigativo](https://ljjweb.netlify.app/vertice.html): Vértice: demonstração de site para jornal e jornalismo investigativo, com séries, filtros e newsletter. Conteúdo fictício. Criado pela LJJ Web.
 - [Loja de computadores](https://ljjweb.netlify.app/vendaPc.html): Modelo de site para lojas de computadores e informática apresentarem produtos e promoções com design moderno e responsivo. Por LJJ Web.
-- [Petshop](https://ljjweb.netlify.app/petshop.html): Modelo de site para petshop divulgar produtos, serviços, banho e tosa e promoções com design moderno e responsivo. Criado pela LJJ Web.
 - [Joalheria](https://ljjweb.netlify.app/joalheria.html): Modelo de site elegante para joalherias apresentarem coleções e serviços personalizados em qualquer dispositivo. Criado pela LJJ Web.
 - [Clínica e consultório](https://ljjweb.netlify.app/clinica.html): Modelo interativo de site para clínicas e consultórios: especialidades, agendamento e dúvidas frequentes. Veja a demonstração ao vivo. Por LJJ Web.
 - [Advocacia](https://ljjweb.netlify.app/advocacia.html): Modelo interativo de site para escritórios de advocacia: áreas de atuação, etapas do atendimento e pedido de consulta. Veja a demonstração. Por LJJ Web.
@@ -60,6 +66,10 @@ Os valores não ficam públicos: o orçamento é combinado pelo WhatsApp, confor
 - [Site para imobiliária de alto padrão (LJJImobiliaria)](https://ljjweb.netlify.app/ljjimobiliaria.html): Exemplo de site para imobiliária de alto padrão: busca, imóveis em evidência e contato. Ambiente demonstrativo com dados fictícios. Por LJJ Web.
 - [Site de delivery para lanchonete (LJJLanchonete)](https://ljjweb.netlify.app/ljjlanchonete.html): Exemplo de site de delivery para lanchonete: cardápio em cards, sacola e entrega grátis. Ambiente demonstrativo com dados fictícios. Por LJJ Web.
 - [Painel de gestão para barbearia (LJJBarberShop)](https://ljjweb.netlify.app/ljjbarbershop.html): Exemplo de painel de gestão para barbearia: agenda, financeiro, clientes e equipe. Ambiente demonstrativo com dados fictícios. Por LJJ Web.
+- [Site de clínica com chatbot (LJJAtende)](https://ljjweb.netlify.app/ljjatende.html): Exemplo de site de clínica com chatbot: o atendente virtual responde dúvidas e agenda a consulta. Ambiente demonstrativo com dados fictícios. Por LJJ Web.
+- [Agendamento online para salão e clínica (LJJAgenda)](https://ljjweb.netlify.app/ljjagenda.html): Exemplo de agendamento online: escolha de serviço, profissional e horário, painel da agenda e lembrete no WhatsApp. Dados fictícios. Por LJJ Web.
+- [Central de atendimento WhatsApp para equipes (LJJCentral)](https://ljjweb.netlify.app/ljjcentral.html): Exemplo de central de WhatsApp para vários atendentes, com etiquetas novo, negociando e fechado e funil de vendas. Dados fictícios. Por LJJ Web.
+- [Farmácia digital (LJJSaudeParaTodos)](https://ljjweb.netlify.app/ljjsaudeparatodos.html): Exemplo de site para farmácia digital: categorias, vitrine de produtos e preços. Ambiente demonstrativo com dados fictícios. Por LJJ Web.
 
 ## Perguntas frequentes
 - Onde fica a LJJ Web e quais regiões ela atende? A LJJ Web é de São José do Rio Preto - SP e atende todo o Brasil, de forma remota: o orçamento, o acompanhamento e a entrega são feitos online, por WhatsApp e e-mail.
@@ -75,3 +85,27 @@ Os valores não ficam públicos: o orçamento é combinado pelo WhatsApp, confor
 - O que são os Planos Cuidado? É uma mensalidade separada, com hospedagem, backup, SSL, monitoramento e suporte do plano. Ela começa na publicação do site. Sem mensalidade ativa, o site não fica hospedado por nossa conta.
 - Os modelos podem ser adaptados? Sim. Cores, textos, fotos e funções são personalizados para o seu negócio. As demonstrações dos modelos usam conteúdo fictício.
 - Como falar com a LJJ Web? Pelo WhatsApp (17) 99635-6867 (Maria Fernanda), pelo WhatsApp do CEO (17) 99262-6192, pelo e-mail ljjscorporation@gmail.com ou pelo Instagram @ljj_web.
+
+## Serviços, segmentos e guias
+- [Criação de sites profissionais](https://ljjweb.netlify.app/criacao-de-sites.html)
+- [Como criar um site para a sua empresa](https://ljjweb.netlify.app/criar-site-para-empresa.html)
+- [Criação de sites em São José do Rio Preto - SP](https://ljjweb.netlify.app/criacao-de-sites-sao-jose-do-rio-preto.html)
+- [Perguntas frequentes](https://ljjweb.netlify.app/faq.html)
+- [Blog](https://ljjweb.netlify.app/blog.html)
+- [Chatbot e automação](https://ljjweb.netlify.app/chatbot-e-automacao.html)
+- [Chatbot para clínica](https://ljjweb.netlify.app/chatbot-para-clinica.html)
+- [Agendamento online para salão](https://ljjweb.netlify.app/agendamento-online-para-salao.html)
+- [Site para clínica médica e consultório](https://ljjweb.netlify.app/site-para-clinica.html)
+- [Site para dentista e clínica odontológica](https://ljjweb.netlify.app/site-para-dentista.html)
+- [Site para pet shop e loja de pet](https://ljjweb.netlify.app/site-para-petshop.html)
+- [Site para farmácia e drogaria](https://ljjweb.netlify.app/site-para-farmacia.html)
+- [Site e loja virtual para lojas](https://ljjweb.netlify.app/site-para-loja.html)
+- [Site para advogado e escritório de advocacia](https://ljjweb.netlify.app/site-para-advocacia.html)
+- [Site para restaurante, lanchonete e delivery](https://ljjweb.netlify.app/site-para-restaurante.html)
+- [Site para salão de beleza e barbearia](https://ljjweb.netlify.app/site-para-salao.html)
+- [Site para imobiliária e corretor de imóveis](https://ljjweb.netlify.app/site-para-imobiliaria.html)
+- [Quanto custa um site profissional?](https://ljjweb.netlify.app/quanto-custa-um-site.html)
+- [Por que sua clínica precisa de um site](https://ljjweb.netlify.app/por-que-sua-clinica-precisa-de-site.html)
+- [Site ou Instagram: qual é melhor para o seu negócio?](https://ljjweb.netlify.app/site-ou-instagram.html)
+- [Como o seu site pode aparecer no Google](https://ljjweb.netlify.app/como-aparecer-no-google.html)
+- [O que não pode faltar no site da sua empresa](https://ljjweb.netlify.app/o-que-ter-no-site-da-sua-empresa.html)

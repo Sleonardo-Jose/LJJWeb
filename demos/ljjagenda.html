@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>LJJAgenda · Demonstração | LJJ Web</title>
+<meta name="description" content="Agendamento online para salão e clínica com painel da agenda e lembrete no WhatsApp. Ambiente demonstrativo, dados fictícios.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#120d1a;--card:#1c1527;--bd:#32253f;--tx:#e9e1f2;--mu:#a99bba;--ac:#e0559c;--ac2:#9b6bff;--ok:#4ade80}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(900px 480px at 10% -10%,#2a1740 0,transparent 60%),var(--bg);color:var(--tx);font:400 16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;min-height:100vh;overflow-x:hidden}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #fbbf24;outline-offset:2px}
+.demo{background:#fbbf24;color:#1c1400;text-align:center;font-size:13px;font-weight:700;padding:8px 12px;display:flex;gap:6px 16px;justify-content:center;flex-wrap:wrap;align-items:center}
+.demo a{color:#1c1400;min-height:44px;display:inline-flex;align-items:center}
+.w{width:min(1060px,100% - 32px);margin-inline:auto}
+header .w{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0;flex-wrap:wrap}
+.lg{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.2rem}
+.lg i{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--ac),var(--ac2));display:grid;place-items:center;font-style:normal}
+.tabs{display:flex;gap:6px;background:var(--card);border:1px solid var(--bd);padding:5px;border-radius:999px}
+.tabs button{min-height:44px;padding:0 20px;border-radius:999px;border:0;background:none;cursor:pointer;font-weight:700;color:var(--mu)}
+.tabs button[aria-selected=true]{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff}
+h1{font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.15;margin:14px 0 6px;letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--ac)}
+h2{font-size:1.15rem;margin-bottom:12px}
+.lead{color:var(--mu);margin-bottom:22px;max-width:56ch}
+.grid2{display:grid;grid-template-columns:1.25fr .75fr;gap:18px;align-items:start}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:22px;margin-bottom:18px}
+.step{color:var(--mu);font-size:.8rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chips button{min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--bd);background:#241a31;cursor:pointer;font-weight:600}
+.chips button:hover{border-color:var(--ac)}
+.chips button[aria-pressed=true]{background:linear-gradient(135deg,var(--ac),var(--ac2));border-color:transparent;color:#fff}
+.chips button:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+label{display:block;font-weight:700;margin-bottom:6px}
+input{width:100%;min-height:48px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--bd);background:#120d1a;font-size:16px;margin-bottom:14px}
+.bt{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 26px;border-radius:999px;border:0;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;font-weight:800;cursor:pointer;width:100%}
+.res{background:#120d1a;border:1px dashed var(--ac);border-radius:14px;padding:12px 14px;margin-bottom:14px;font-weight:600}
+.zap{background:#0b141a;border:1px solid #1f3a33;border-radius:18px;padding:14px}
+.zap small{color:var(--mu)}
+.bal{background:#005c4b;color:#e9fff7;border-radius:14px 14px 14px 4px;padding:10px 13px;margin:8px 0;white-space:pre-line;font-size:.95rem}
+.bal.r{background:#202c33;margin-left:30px;border-radius:14px 14px 4px 14px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+.kpi{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px}
+.kpi b{display:block;font-size:1.7rem}.kpi span{color:var(--mu);font-size:.85rem}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;color:var(--mu);font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;padding:8px}
+td{padding:10px 8px;border-top:1px solid var(--bd);vertical-align:middle}
+.tg{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.8rem;font-weight:700;background:#3a2a1a;color:#fbbf24}
+.tg.ok{background:#12301f;color:var(--ok)}
+.sm{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--bd);background:#241a31;cursor:pointer;font-weight:700;font-size:.85rem}
+.sm:hover{border-color:var(--ac)}
+.tw{overflow-x:auto}
+.ok-msg{background:#12301f;border:1px solid #1d5a38;color:#bbf7d0;border-radius:14px;padding:12px 14px;margin-bottom:14px}
+[hidden]{display:none!important}
+footer{border-top:1px solid var(--bd);padding:28px 0 40px;text-align:center;color:var(--mu);font-size:.92rem;margin-top:30px}
+footer a{color:var(--ac)}
+@media(max-width:820px){.grid2{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr 1fr}.kpi b{font-size:1.3rem}}
+</style>
+</head>
+<body>
+<div class="demo"><span>Ambiente demonstrativo, dados fictícios · Modelo de demonstração da LJJ Web</span><a href="../ljjagenda.html">Voltar ao case</a></div>
+<header><div class="w"><div class="lg"><i aria-hidden="true">📅</i> Estúdio Aura Exemplo</div>
+<div class="tabs" role="tablist" aria-label="Visão"><button role="tab" type="button" id="t1" aria-selected="true" data-v="cli">Agendar (cliente)</button><button role="tab" type="button" id="t2" aria-selected="false" data-v="pai">Painel da agenda</button></div></div></header>
+<main class="w">
+<section id="cli">
+<h1>Escolha o serviço e <em>marque em segundos</em></h1>
+<p class="lead">Serviço, profissional, dia e horário. Quem agenda recebe a confirmação e o lembrete no WhatsApp, e a equipe vê tudo no painel.</p>
+<div class="grid2"><div>
+<div class="card"><p class="step">1 · Serviço</p><div class="chips" id="c-serv" role="group" aria-label="Serviço"></div>
+<p class="step">2 · Profissional</p><div class="chips" id="c-prof" role="group" aria-label="Profissional"></div>
+<p class="step">3 · Dia</p><div class="chips" id="c-dia" role="group" aria-label="Dia"></div>
+<p class="step">4 · Horário</p><div class="chips" id="c-hora" role="group" aria-label="Horário"></div>
+<label for="nome">Seu nome</label><input id="nome" autocomplete="name" placeholder="Como podemos te chamar?">
+<div class="res" id="res" aria-live="polite"></div>
+<div class="ok-msg" id="okm" hidden role="status"></div>
+<button class="bt" type="button" id="conf">Confirmar agendamento</button></div></div>
+<aside><div class="card zap"><p class="step">Prévia do lembrete no WhatsApp</p><small>É assim que a cliente recebe, sozinho, na véspera:</small><div class="bal" id="bal"></div><div class="bal r">Confirmo! 👍</div><small>Mensagem de exemplo, escrita automaticamente.</small></div></aside></div>
+</section>
+<section id="pai" hidden>
+<h1>Painel da <em>agenda</em></h1>
+<p class="lead">A equipe vê os horários do dia, confirma presenças e envia lembretes. Os agendamentos feitos na aba ao lado aparecem aqui.</p>
+<div class="kpis"><div class="kpi"><b id="k1">0</b><span>Agendamentos</span></div><div class="kpi"><b id="k2">0</b><span>Confirmados</span></div><div class="kpi"><b id="k3">0</b><span>Aguardando</span></div></div>
+<div class="card tw"><h2>Agenda de hoje</h2><table><thead><tr><th>Hora</th><th>Cliente</th><th>Serviço</th><th>Profissional</th><th>Status</th><th><span class="sr">Ações</span></th></tr></thead><tbody id="tb"></tbody></table></div>
+</section>
+</main>
+<footer><div class="w">Página de demonstração criada pela <a href="../index.html">LJJ Web</a>. Nomes, serviços e horários são ilustrativos.</div></footer>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)};
+var SERV=['Corte','Coloração','Escova','Manicure','Limpeza de pele'],PROF=['Ana','Bruno','Carla'],DIAS=['Hoje','Amanhã','Depois de amanhã'],HORAS=['09:00','10:30','13:00','14:30','16:00','17:30'];
+var OCUP={'Hoje':['09:00','13:00'],'Amanhã':['10:30'],'Depois de amanhã':[]};
+var sel={s:SERV[0],p:PROF[0],d:DIAS[0],h:'10:30'};
+var ag=[{h:'09:00',c:'Cliente exemplo 1',s:'Corte',p:'Ana',ok:true},{h:'11:00',c:'Cliente exemplo 2',s:'Coloração',p:'Carla',ok:false},{h:'13:00',c:'Cliente exemplo 3',s:'Escova',p:'Bruno',ok:true}];
+function chips(id,arr,key,dis){var c=$(id);c.innerHTML='';arr.forEach(function(v){var b=document.createElement('button');b.type='button';b.textContent=v;var off=dis&&dis(v);b.disabled=!!off;b.setAttribute('aria-pressed',sel[key]===v?'true':'false');b.addEventListener('click',function(){sel[key]=v;draw()});c.appendChild(b)})}
+function draw(){
+ chips('#c-serv',SERV,'s');chips('#c-prof',PROF,'p');chips('#c-dia',DIAS,'d');
+ if((OCUP[sel.d]||[]).indexOf(sel.h)>-1)sel.h=HORAS.filter(function(x){return OCUP[sel.d].indexOf(x)<0})[0]||'';
+ chips('#c-hora',HORAS,'h',function(v){return (OCUP[sel.d]||[]).indexOf(v)>-1});
+ var n=$('#nome').value.trim()||'Cliente';
+ $('#res').textContent=sel.s+' com '+sel.p+' · '+sel.d+' às '+(sel.h||'—');
+ $('#bal').textContent='Olá, '+n+'! Lembrete: '+sel.s+' com '+sel.p+' ('+sel.d.toLowerCase()+') às '+(sel.h||'--:--')+'.\nResponda 1 para confirmar ou 2 para remarcar.';
+}
+$('#nome').addEventListener('input',draw);
+$('#conf').addEventListener('click',function(){
+ var n=$('#nome').value.trim();var m=$('#okm');
+ if(!n||!sel.h){m.hidden=false;m.style.background='#3a1a1a';m.style.borderColor='#7a2a2a';m.style.color='#fecaca';m.textContent=!n?'Digite o seu nome para continuar.':'Escolha um horário livre.';return}
+ m.hidden=false;m.removeAttribute('style');m.textContent='Agendado! '+sel.s+' com '+sel.p+', '+sel.d.toLowerCase()+' às '+sel.h+'. O lembrete segue no WhatsApp.';
+ if(sel.d==='Hoje'){ag.push({h:sel.h,c:n,s:sel.s,p:sel.p,ok:false});ag.sort(function(a,b){return a.h<b.h?-1:1})}
+ (OCUP[sel.d]=OCUP[sel.d]||[]).push(sel.h);sel.h='';draw();paint();
+});
+function paint(){var tb=$('#tb');tb.innerHTML='';ag.forEach(function(a,i){var tr=document.createElement('tr');tr.innerHTML='<td>'+a.h+'</td><td></td><td>'+a.s+'</td><td>'+a.p+'</td><td><span class="tg'+(a.ok?' ok':'')+'">'+(a.ok?'Confirmado':'Aguardando')+'</span></td><td></td>';tr.children[1].textContent=a.c;var b=document.createElement('button');b.type='button';b.className='sm';b.textContent=a.ok?'Reenviar lembrete':'Enviar lembrete';b.addEventListener('click',function(){a.ok=true;b.textContent='Lembrete enviado ✓';paint2()});tr.children[5].appendChild(b);tb.appendChild(tr)});paint2()}
+function paint2(){$('#k1').textContent=ag.length;var o=ag.filter(function(a){return a.ok}).length;$('#k2').textContent=o;$('#k3').textContent=ag.length-o}
+function paint3(){var rows=document.querySelectorAll('#tb tr')}
+['t1','t2'].forEach(function(id){$('#'+id).addEventListener('click',function(){var v=this.getAttribute('data-v');$('#cli').hidden=v!=='cli';$('#pai').hidden=v!=='pai';$('#t1').setAttribute('aria-selected',v==='cli');$('#t2').setAttribute('aria-selected',v==='pai');if(v==='pai')paint()})});
+draw();paint();
+})();
+</script>
+</body>
+</html>

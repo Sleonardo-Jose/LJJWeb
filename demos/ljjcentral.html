@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>LJJCentral · Demonstração | LJJ Web</title>
+<meta name="description" content="Caixa de entrada de WhatsApp para vários atendentes, com etiquetas e funil de vendas. Ambiente demonstrativo, dados fictícios.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0d1620;--card:#142130;--bd:#25384d;--tx:#e6eef7;--mu:#9bb0c4;--ac:#22c55e;--bl:#38bdf8;--am:#fbbf24}
+body{background:var(--bg);color:var(--tx);font:400 16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:hidden}
+button,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #fbbf24;outline-offset:2px}
+.demo{background:#fbbf24;color:#1c1400;text-align:center;font-size:13px;font-weight:700;padding:8px 12px;display:flex;gap:6px 16px;justify-content:center;flex-wrap:wrap;align-items:center}
+.demo a{color:#1c1400;min-height:44px;display:inline-flex;align-items:center}
+.w{width:min(1120px,100% - 24px);margin-inline:auto}
+header .w{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 0;flex-wrap:wrap}
+.lg{font-weight:800;font-size:1.2rem}.lg i{font-style:normal;background:var(--ac);color:#04210f;border-radius:10px;padding:3px 8px;margin-right:8px}
+.tabs{display:flex;gap:6px;background:var(--card);border:1px solid var(--bd);padding:5px;border-radius:999px}
+.tabs button{min-height:44px;padding:0 20px;border-radius:999px;border:0;background:none;cursor:pointer;font-weight:700;color:var(--mu)}
+.tabs button[aria-selected=true]{background:var(--ac);color:#04210f}
+.inbox{display:grid;grid-template-columns:330px 1fr;gap:14px;align-items:start}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:14px}
+.filt{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.filt button{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--bd);background:#0f1a27;cursor:pointer;font-weight:600;font-size:.88rem}
+.filt button[aria-pressed=true]{background:var(--bl);color:#04202e;border-color:transparent}
+.cv{display:block;width:100%;text-align:left;background:#0f1a27;border:1px solid var(--bd);border-radius:14px;padding:10px 12px;margin-bottom:8px;cursor:pointer}
+.cv[aria-current=true]{border-color:var(--ac)}
+.cv b{display:block}.cv small{color:var(--mu);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tg{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.78rem;font-weight:800;margin-right:6px}
+.tg.novo{background:#0c2d44;color:var(--bl)}.tg.neg{background:#3a2d0c;color:var(--am)}.tg.fec{background:#0f3321;color:var(--ac)}
+.hd{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--bd);padding-bottom:10px;margin-bottom:10px}
+.ctl{display:flex;gap:8px;flex-wrap:wrap}
+select{min-height:44px;background:#0f1a27;border:1px solid var(--bd);border-radius:12px;padding:0 10px}
+.msgs{min-height:230px;display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.m{max-width:80%;padding:9px 12px;border-radius:14px;background:#202c33}
+.m.me{align-self:flex-end;background:#005c4b}
+.rep{display:flex;gap:8px;flex-wrap:wrap}
+.sm{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--bd);background:#0f1a27;cursor:pointer;font-weight:700}
+.sm:hover{border-color:var(--ac)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+.kpi{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px}
+.kpi b{display:block;font-size:1.7rem}.kpi span{color:var(--mu);font-size:.85rem}
+.fun{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.col h3{font-size:1rem;margin-bottom:8px}
+.col .bar{height:10px;border-radius:99px;margin-bottom:10px}
+.lead-i{background:#0f1a27;border:1px solid var(--bd);border-radius:12px;padding:8px 10px;margin-bottom:8px;font-size:.92rem}
+.lead-i small{color:var(--mu);display:block}
+h1{font-size:clamp(1.6rem,3.5vw,2.3rem);line-height:1.15;margin:8px 0 6px}
+.lead{color:var(--mu);margin-bottom:16px;max-width:60ch}
+[hidden]{display:none!important}
+footer{border-top:1px solid var(--bd);padding:26px 0 40px;text-align:center;color:var(--mu);font-size:.92rem;margin-top:26px}
+footer a{color:var(--ac)}
+@media(max-width:860px){.inbox{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}.fun{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="demo"><span>Ambiente demonstrativo, dados fictícios · Modelo de demonstração da LJJ Web</span><a href="../ljjcentral.html">Voltar ao case</a></div>
+<header><div class="w"><div class="lg"><i aria-hidden="true">💬</i>Loja Exemplo · Central</div>
+<div class="tabs" role="tablist" aria-label="Visão"><button type="button" role="tab" id="t1" aria-selected="true" data-v="inb">Conversas</button><button type="button" role="tab" id="t2" aria-selected="false" data-v="fun">Funil de vendas</button></div></div></header>
+<main class="w">
+<section id="inb">
+<h1>Todas as conversas em <span style="color:var(--ac)">um só lugar</span></h1>
+<p class="lead">Vários atendentes no mesmo número de WhatsApp, cada conversa com etiqueta e responsável. Clique para trocar a etiqueta ou o atendente.</p>
+<div class="inbox"><div class="card"><div class="filt" id="filt" role="group" aria-label="Filtrar por etiqueta"></div><div id="list"></div></div>
+<div class="card"><div class="hd"><div><b id="nm"></b><div id="tgs"></div></div><div class="ctl"><label class="sr" for="et" style="position:absolute;left:-9999px">Etiqueta</label><select id="et"><option value="novo">Novo</option><option value="neg">Negociando</option><option value="fec">Fechado</option></select><label for="at" style="position:absolute;left:-9999px">Atendente</label><select id="at"><option>Marina</option><option>Rafael</option><option>Tati</option></select></div></div>
+<div class="msgs" id="msgs" aria-live="polite"></div>
+<div class="rep" id="rep"></div></div></div>
+</section>
+<section id="fun" hidden>
+<h1>Funil de <span style="color:var(--ac)">vendas</span></h1>
+<p class="lead">O funil se atualiza conforme a equipe muda as etiquetas das conversas.</p>
+<div class="kpis"><div class="kpi"><b id="k1">0</b><span>Conversas</span></div><div class="kpi"><b id="k2">0</b><span>Novos</span></div><div class="kpi"><b id="k3">0</b><span>Negociando</span></div><div class="kpi"><b id="k4">0</b><span>Fechados</span></div></div>
+<div class="fun" id="funil"></div>
+</section>
+</main>
+<footer><div class="w">Página de demonstração criada pela <a href="../index.html">LJJ Web</a>. Contatos, mensagens e atendentes são ilustrativos.</div></footer>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)};
+var N={novo:'Novo',neg:'Negociando',fec:'Fechado'};
+var C=[
+{n:'Cliente exemplo A',e:'novo',a:'Marina',m:[['Oi, vocês têm esse produto em estoque?',0]]},
+{n:'Cliente exemplo B',e:'neg',a:'Rafael',m:[['Qual o prazo de entrega?',0],['Em até 3 dias úteis, é um exemplo.',1],['Posso fechar hoje?',0]]},
+{n:'Cliente exemplo C',e:'fec',a:'Tati',m:[['Pedido recebido, obrigado!',0],['Que bom! Qualquer coisa, estamos aqui.',1]]},
+{n:'Cliente exemplo D',e:'novo',a:'Rafael',m:[['Boa tarde, queria um orçamento.',0]]},
+{n:'Cliente exemplo E',e:'neg',a:'Marina',m:[['Consegue um desconto à vista?',0]]}
+];
+var sel=0,f='todos';
+var RESP={novo:'Olá! Já vou verificar para você.',neg:'Perfeito, vou preparar a proposta.',fec:'Obrigado pela compra!'};
+function tag(e){return '<span class="tg '+e+'">'+N[e]+'</span>'}
+function drawF(){var h='';[['todos','Todas']].concat(Object.keys(N).map(function(k){return [k,N[k]]})).forEach(function(p){h+='<button type="button" data-f="'+p[0]+'" aria-pressed="'+(f===p[0])+'">'+p[1]+'</button>'});var el=$('#filt');el.innerHTML=h;el.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){f=b.getAttribute('data-f');draw()})})}
+function draw(){
+ drawF();var l=$('#list');l.innerHTML='';
+ C.forEach(function(c,i){if(f!=='todos'&&c.e!==f)return;var b=document.createElement('button');b.type='button';b.className='cv';if(i===sel)b.setAttribute('aria-current','true');b.innerHTML=tag(c.e)+'<b></b><small></small>';b.querySelector('b').textContent=c.n;b.querySelector('small').textContent=c.a+' · '+c.m[c.m.length-1][0];b.addEventListener('click',function(){sel=i;draw()});l.appendChild(b)});
+ var c=C[sel];$('#nm').textContent=c.n;$('#tgs').innerHTML=tag(c.e)+'<small style="color:var(--mu)">Responsável: '+c.a+'</small>';
+ $('#et').value=c.e;$('#at').value=c.a;
+ var m=$('#msgs');m.innerHTML='';c.m.forEach(function(x){var d=document.createElement('div');d.className='m'+(x[1]?' me':'');d.textContent=x[0];m.appendChild(d)});
+ var r=$('#rep');r.innerHTML='';var b=document.createElement('button');b.type='button';b.className='sm';b.textContent='Responder (modelo pronto)';b.addEventListener('click',function(){c.m.push([RESP[c.e],1]);draw()});r.appendChild(b);
+ fun();
+}
+function fun(){
+ var t=C.length,k={novo:0,neg:0,fec:0};C.forEach(function(c){k[c.e]++});
+ $('#k1').textContent=t;$('#k2').textContent=k.novo;$('#k3').textContent=k.neg;$('#k4').textContent=k.fec;
+ var cor={novo:'var(--bl)',neg:'var(--am)',fec:'var(--ac)'},h='';
+ Object.keys(N).forEach(function(e){h+='<div class="card col"><h3>'+N[e]+' ('+k[e]+')</h3><div class="bar" style="background:'+cor[e]+';width:'+Math.max(8,Math.round(k[e]/t*100))+'%"></div>';C.forEach(function(c){if(c.e===e)h+='<div class="lead-i"><b>'+c.n+'</b><small>Responsável: '+c.a+'</small></div>'});h+='</div>'});
+ $('#funil').innerHTML=h;
+}
+$('#et').addEventListener('change',function(){C[sel].e=this.value;draw()});
+$('#at').addEventListener('change',function(){C[sel].a=this.value;draw()});
+['t1','t2'].forEach(function(id){$('#'+id).addEventListener('click',function(){var v=this.getAttribute('data-v');$('#inb').hidden=v!=='inb';$('#fun').hidden=v!=='fun';$('#t1').setAttribute('aria-selected',v==='inb');$('#t2').setAttribute('aria-selected',v==='fun')})});
+draw();
+})();
+</script>
+</body>
+</html>

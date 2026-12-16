@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vértice — Jornalismo investigativo (demonstração) | LJJ Web</title>
+<meta name="robots" content="noindex,follow">
+<meta name="description" content="Demonstração interativa de site de jornalismo investigativo. Conteúdo, pessoas e dados fictícios. Criado pela LJJ Web.">
+<link rel="icon" href="../favicon.ico">
+<style>
+:root{--bg:#faf6f0;--ink:#14110f;--red:#c0201a;--mut:#5b544d;--line:#ddd5c9;--serif:"Playfair Display","Tiempos Headline",Georgia,"Times New Roman",serif;--mono:"JetBrains Mono","IBM Plex Mono",ui-monospace,Consolas,Menlo,monospace;--sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+.mono{font-family:var(--mono);text-transform:uppercase;letter-spacing:.12em;font-size:12px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.demo{background:#fff3cd;color:#5a4500;font-size:13px;text-align:center;padding:8px 12px;border-bottom:1px solid #e8d48b}
+.demo a{font-weight:700;text-decoration:underline;margin-left:8px}
+.strip{background:var(--ink);color:#e9e2d8;padding:8px 0}
+.strip .wrap{display:flex;justify-content:space-between;gap:16px;font-size:11px}
+.strip .wrap span:nth-child(2){text-align:center}
+header{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:20}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.logo{display:flex;align-items:center;gap:12px;font-family:var(--sans);font-weight:700;font-size:21px;letter-spacing:-.02em}
+.logo i{display:grid;place-items:center;width:34px;height:34px;background:var(--red);color:#fff;font-style:normal;font-family:var(--serif);font-weight:800;font-size:22px}
+nav{display:flex;gap:28px}
+nav a{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:6px 0;border-bottom:2px solid transparent}
+nav a:hover{border-color:var(--red)}
+.hr{display:flex;align-items:center;gap:14px}
+.ico{background:none;border:0;width:40px;height:40px;display:grid;place-items:center}
+.btn{display:inline-flex;align-items:center;gap:14px;padding:15px 22px;border:1px solid var(--ink);background:transparent;color:var(--ink);font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn:hover{filter:brightness(.92)}
+.btn.sm{padding:12px 18px}
+.hero{padding:64px 0 40px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.label{display:flex;align-items:center;gap:14px;color:var(--red);margin-bottom:22px}
+.label:before{content:"";width:36px;height:1px;background:var(--red)}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(46px,7.2vw,96px);line-height:.95;letter-spacing:-.04em}
+h1 em{color:var(--red);font-style:italic}
+.lead{font-size:19px;color:#3a352f;max-width:30em;margin:26px 0 30px}
+.btns{display:flex;gap:14px;flex-wrap:wrap}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);margin-top:44px;border-top:1px solid var(--line);padding-top:18px}
+.pillars div{padding:0 14px;border-left:1px solid var(--line);font-size:11px}
+.pillars div:first-child{padding-left:0;border:0}
+.pillars b{display:block;color:var(--red);font-weight:400;margin-bottom:8px}
+.feat{position:relative;aspect-ratio:4/5;min-height:420px;overflow:hidden;background:#120b0a;color:#fff;display:block}
+.feat>svg{position:absolute;inset:0;width:100%;height:100%}
+.feat .tag{position:absolute;top:16px;left:16px;background:var(--red);padding:7px 12px;font-size:10px;font-family:var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.feat .cap{position:absolute;left:24px;right:24px;bottom:24px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.feat .meta{font-size:11px;color:#d8cfc4;margin-bottom:10px}
+.feat h2{font-family:var(--serif);font-weight:500;font-size:clamp(28px,3.6vw,44px);line-height:1.02;letter-spacing:-.02em;max-width:11em}
+.feat .arr{flex:none;width:46px;height:46px;border:1px solid #fff8;display:grid;place-items:center;transition:.2s}
+.feat:hover .arr{background:var(--red);border-color:var(--red)}
+.caps{display:flex;justify-content:space-between;font-size:10px;color:var(--mut);margin-top:10px;gap:10px}
+.pauta{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0;margin-top:28px;font-size:12px}
+.pauta .wrap{display:flex;gap:26px;flex-wrap:wrap;align-items:center}
+.pauta b{color:var(--red)}
+.pauta a:hover{color:var(--red)}
+section{padding:84px 0}
+.sec-h{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:end;margin-bottom:34px}
+h2.t{font-family:var(--serif);font-weight:500;font-size:clamp(34px,4.6vw,58px);line-height:1.02;letter-spacing:-.03em}
+.sec-h p{color:var(--mut);font-size:17px}
+.filters{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);padding:14px 0;margin-bottom:30px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:transparent;padding:9px 16px;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.card{display:flex;flex-direction:column;background:transparent;border:0;text-align:left;color:inherit}
+.card .img{aspect-ratio:4/3;position:relative;overflow:hidden;margin-bottom:16px}
+.card .img svg{width:100%;height:100%;display:block;transition:transform .5s}
+.card:hover .img svg{transform:scale(1.05)}
+.card .k{color:var(--red);font-size:11px;margin-bottom:8px}
+.card h3{font-family:var(--serif);font-weight:500;font-size:27px;line-height:1.1;letter-spacing:-.02em;margin-bottom:10px}
+.card p{color:var(--mut);font-size:15px}
+.card.hide{display:none}
+.none{display:none;padding:30px;border:1px dashed var(--line);color:var(--mut);text-align:center}
+.metodo{background:var(--ink);color:#f2ece3}
+.metodo .sec-h p{color:#b9b0a4}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid #3a342e}
+.steps div{padding:28px 24px 8px 0}
+.steps div+div{padding-left:24px;border-left:1px solid #3a342e}
+.steps b{color:#ff5a50;font-weight:400;font-size:12px}
+.steps h4{font-family:var(--serif);font-weight:500;font-size:26px;margin:12px 0 10px;letter-spacing:-.02em}
+.steps p{color:#b9b0a4;font-size:15px}
+.quote{margin-top:70px;border-left:3px solid var(--red);padding-left:28px}
+.quote q{display:block;font-family:var(--serif);font-style:italic;font-size:clamp(28px,4vw,48px);line-height:1.12;quotes:none;max-width:20em}
+.quote span{display:block;margin-top:18px;color:#b9b0a4;font-size:11px}
+.bast .grid{display:grid;grid-template-columns:1.1fr 1fr;gap:64px;align-items:center}
+.bast p.tx{color:#3a352f;font-size:17px;margin:22px 0 28px}
+.nums{display:grid;gap:0}
+.nums div{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding:18px 0}
+.nums div:last-of-type{border-bottom:1px solid var(--line)}
+.nums b{font-family:var(--serif);font-weight:500;font-size:clamp(46px,6vw,74px);line-height:1;letter-spacing:-.03em;color:var(--red)}
+.nums small{font-size:10px;color:var(--mut);display:block;margin-top:10px}
+.news{background:#efe7da}
+.news .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+form{display:flex;gap:0;flex-wrap:wrap}
+input[type=email]{flex:1;min-width:200px;padding:16px;border:1px solid var(--ink);border-right:0;background:#fff;font:inherit;font-size:16px}
+form .btn{border-left:0}
+.note{font-size:10px;color:var(--mut);margin-top:12px}
+.ok{display:none;margin-top:14px;padding:12px 14px;background:#fff;border-left:3px solid var(--red);font-size:15px}
+footer{background:var(--ink);color:#d8cfc4;padding:60px 0 28px}
+footer .top{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:flex-start}
+footer h5{font-family:var(--serif);font-weight:500;font-size:clamp(26px,3.4vw,38px);line-height:1.1;max-width:14em;color:#fff}
+footer ul{list-style:none;display:flex;gap:22px;flex-wrap:wrap;margin:26px 0 0;font-size:11px}
+footer ul a:hover{color:#ff5a50}
+footer .fine{border-top:1px solid #3a342e;margin-top:40px;padding-top:20px;font-size:10px;color:#9d948a;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.modal{position:fixed;inset:0;background:#000a;display:none;place-items:center;z-index:50;padding:20px}
+.modal.on{display:grid}
+.box{background:var(--bg);max-width:520px;width:100%;padding:32px;position:relative;max-height:90vh;overflow:auto}
+.box h3{font-family:var(--serif);font-weight:500;font-size:30px;line-height:1.1;margin:10px 0 14px}
+.box p{color:#3a352f;margin-bottom:12px;font-size:15px}
+.box .x{position:absolute;top:10px;right:10px}
+.box input[type=text]{width:100%;padding:14px;border:1px solid var(--ink);font:inherit;font-size:16px;background:#fff;margin:6px 0 12px}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+@media(max-width:900px){
+ .strip .wrap span:nth-child(2){display:none}
+ nav{display:none}
+ .hero{padding:36px 0 24px}
+ .hero .wrap,.sec-h,.bast .grid,.news .wrap{grid-template-columns:1fr;gap:30px}
+ .cards{grid-template-columns:1fr}
+ .steps{grid-template-columns:1fr 1fr}
+ .steps div:nth-child(3){padding-left:0;border-left:0}
+ .steps div:nth-child(n+3){border-top:1px solid #3a342e;margin-top:18px}
+ section{padding:56px 0}
+ .feat{aspect-ratio:auto;min-height:440px}
+}
+@media(max-width:560px){
+ .wrap{padding:0 18px}
+ .strip .wrap span:last-child{display:none}
+ .hr .btn{display:none}
+ .btn{padding:14px 16px;font-size:11px}
+ .pillars{grid-template-columns:1fr}
+ .pillars div{padding:10px 0;border-left:0;border-top:1px solid var(--line)}
+ .pillars div:first-child{border-top:0}
+ .steps{grid-template-columns:1fr}
+ .steps div+div,.steps div:nth-child(3){padding-left:0;border-left:0;border-top:1px solid #3a342e;margin-top:0}
+ .filters{flex-direction:column;align-items:stretch}
+ .filters .btn{justify-content:center}
+ input[type=email]{border-right:1px solid var(--ink)}
+ form .btn{width:100%;justify-content:center;border-left:1px solid var(--ink)}
+ .caps{flex-direction:column}
+ .lead{font-size:17px}
+}
+</style>
+</head>
+<body>
+<div class="demo">Demonstração interativa · conteúdo fictício <a href="../vertice.html">← Voltar ao modelo da LJJ Web</a></div>
+<div class="strip mono"><div class="wrap"><span>Edição 042 — Conteúdo demonstrativo</span><span>Independência · Documentos · Contexto</span><span>Brasil / PT-BR</span></div></div>
+<header><div class="wrap">
+ <a class="logo" href="#top"><i>V</i>VÉRTICE</a>
+ <nav><a href="#investigacoes">Investigações</a><a href="#metodo">Nosso método</a><a href="#bastidores">Bastidores</a></nav>
+ <div class="hr">
+  <button class="ico" id="busca" aria-label="Buscar no arquivo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+  <button class="btn red sm" data-pista>Envie uma pista</button>
+ </div>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+ <div>
+  <div class="label mono">Jornalismo investigativo independente</div>
+  <h1>A verdade não pede <em>licença.</em></h1>
+  <p class="lead">Investigamos as engrenagens do poder para transformar escândalo em compreensão — com documentos, contexto e coragem editorial.</p>
+  <div class="btns">
+   <a class="btn red" href="#investigacoes">Explorar investigações <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a>
+   <a class="btn" href="#metodo">Nosso método <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+  </div>
+  <div class="pillars mono"><div><b>01</b>Provas, não boatos</div><div><b>02</b>Contraditório sempre</div><div><b>03</b>Contexto além do ruído</div></div>
+ </div>
+ <div>
+  <a class="feat" href="#investigacoes" aria-label="Investigação em destaque: Contratos que nasceram sem destino">
+   <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+     <radialGradient id="lamp" cx="85%" cy="5%" r="70%"><stop offset="0" stop-color="#ff5a45" stop-opacity=".85"/><stop offset=".45" stop-color="#8e1a14" stop-opacity=".5"/><stop offset="1" stop-color="#120b0a" stop-opacity="0"/></radialGradient>
+     <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset=".4" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".88"/></linearGradient>
+     <pattern id="streets" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(18)"><path d="M0 13h26M13 0v26" stroke="#d9cdbd" stroke-opacity=".18" stroke-width="1"/><path d="M0 4h26M4 0v26" stroke="#d9cdbd" stroke-opacity=".08"/></pattern>
+    </defs>
+    <rect width="400" height="500" fill="#150e0d"/>
+    <g transform="rotate(-8 200 220)"><rect x="40" y="70" width="320" height="260" fill="#2a1d19"/><rect x="40" y="70" width="320" height="260" fill="url(#streets)"/></g>
+    <path d="M60 190C130 170 170 230 240 200S330 170 350 130" stroke="#d9cdbd" stroke-opacity=".25" stroke-width="7" fill="none"/>
+    <g transform="rotate(7 90 120)"><rect x="40" y="60" width="96" height="72" fill="#cfc6b8" opacity=".7"/><rect x="46" y="66" width="84" height="46" fill="#3b3430"/><path d="M46 112 70 90l20 14 22-24 18 32z" fill="#5a4f48"/></g>
+    <g transform="rotate(-6 290 330)"><rect x="240" y="280" width="110" height="80" fill="#d8cdbd" opacity=".75"/><rect x="247" y="287" width="96" height="52" fill="#352c27"/></g>
+    <g stroke="#e0301f" stroke-width="1.6" fill="none" opacity=".95"><path d="M120 210 190 160 260 230 300 170"/><path d="M190 160 220 280 160 300"/></g>
+    <g fill="#ff4a38"><circle cx="120" cy="210" r="5"/><circle cx="190" cy="160" r="5"/><circle cx="260" cy="230" r="5"/><circle cx="300" cy="170" r="5"/><circle cx="220" cy="280" r="5"/><circle cx="160" cy="300" r="5"/></g>
+    <g transform="rotate(-4 120 380)"><rect x="20" y="320" width="190" height="190" fill="#ece3d4"/><g fill="#2a2420"><rect x="40" y="345" width="150" height="9"/><rect x="40" y="366" width="120" height="9" opacity=".7"/><rect x="40" y="387" width="140" height="22"/><rect x="40" y="420" width="130" height="9" opacity=".7"/><rect x="40" y="441" width="150" height="9"/></g></g>
+    <rect width="400" height="500" fill="url(#lamp)"/>
+    <rect width="400" height="500" fill="url(#fade)"/>
+   </svg>
+   <span class="tag">Investigação em destaque</span>
+   <div class="cap"><div><div class="meta mono">Poder · 8 min de leitura</div><h2>Contratos que nasceram sem destino</h2></div><span class="arr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
+  </a>
+  <div class="caps mono"><span>Imagem ilustrativa</span><span>Personagens e fatos fictícios</span></div>
+ </div>
+</div></div>
+<div class="pauta mono"><div class="wrap"><b>Em pauta</b><a href="#investigacoes" data-f="poder">Transparência fiscal</a><span>·</span><a href="#investigacoes" data-f="cidades">O poder das incorporadoras</a><span>·</span><a href="#investigacoes" data-f="economia">O preço dos dados públicos</a></div></div>
+
+<section id="investigacoes"><div class="wrap">
+ <div class="sec-h">
+  <div><div class="label mono">Arquivo aberto / Séries especiais</div><h2 class="t">Histórias que mudam o eixo da conversa.</h2></div>
+  <p>O que o poder faz quando ninguém está olhando — e o que acontece quando o jornalismo decide ficar.</p>
+ </div>
+ <div class="filters">
+  <div class="chips" role="group" aria-label="Filtrar por editoria">
+   <button class="chip" data-f="todas" aria-pressed="true">Todas</button>
+   <button class="chip" data-f="poder" aria-pressed="false">Poder</button>
+   <button class="chip" data-f="economia" aria-pressed="false">Economia</button>
+   <button class="chip" data-f="cidades" aria-pressed="false">Cidades</button>
+  </div>
+  <button class="btn sm" id="busca2">Buscar no arquivo</button>
+ </div>
+ <div class="cards" id="cards">
+  <button class="card" data-c="poder" data-t="Contratos que nasceram sem destino" data-d="Uma série fictícia sobre contratos públicos assinados sem objeto definido. Aqui, a demonstração mostraria a reportagem completa, com documentos e o contraditório de cada parte.">
+   <div class="img"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="#1a1110"/><rect width="400" height="300" fill="url(#g1)"/><defs><radialGradient id="g1" cx="80%" cy="0" r="90%"><stop offset="0" stop-color="#e0301f" stop-opacity=".75"/><stop offset="1" stop-color="#1a1110" stop-opacity="0"/></radialGradient></defs><g transform="rotate(-6 200 150)"><rect x="110" y="50" width="170" height="210" fill="#e9e0d1"/><g fill="#2a2420"><rect x="130" y="80" width="130" height="8"/><rect x="130" y="100" width="100" height="8" opacity=".7"/><rect x="130" y="124" width="130" height="26"/><rect x="130" y="164" width="120" height="8" opacity=".7"/><rect x="130" y="184" width="130" height="8"/></g></g></svg></div>
+   <div class="k mono">Poder · 8 min</div><h3>Contratos que nasceram sem destino</h3><p>Valores empenhados, objeto vago e nenhuma entrega: o rastro de papel de uma obra que não existiu.</p>
+  </button>
+  <button class="card" data-c="cidades" data-t="O preço invisível da cidade que nunca dorme" data-d="Uma série fictícia sobre o custo oculto da vida noturna e da especulação imobiliária. Aqui, a demonstração mostraria dados, mapas e entrevistas com moradores fictícios.">
+   <div class="img"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="#16120f"/><defs><linearGradient id="g2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#c0201a" stop-opacity=".7"/><stop offset="1" stop-color="#16120f" stop-opacity="0"/></linearGradient></defs><rect width="400" height="300" fill="url(#g2)"/><g fill="#2c2420"><rect x="20" y="130" width="50" height="170"/><rect x="80" y="70" width="60" height="230"/><rect x="150" y="110" width="45" height="190"/><rect x="205" y="40" width="70" height="260"/><rect x="285" y="100" width="50" height="200"/><rect x="345" y="150" width="45" height="150"/></g><g fill="#ffd9a0" opacity=".75"><rect x="92" y="90" width="6" height="8"/><rect x="108" y="120" width="6" height="8"/><rect x="220" y="70" width="6" height="8"/><rect x="240" y="110" width="6" height="8"/><rect x="226" y="150" width="6" height="8"/><rect x="298" y="130" width="6" height="8"/><rect x="164" y="140" width="6" height="8"/></g></svg></div>
+   <div class="k mono">Cidades · 6 min</div><h3>O preço invisível da cidade que nunca dorme</h3><p>Quem paga a conta de uma metrópole que cresce para cima e expulsa para longe.</p>
+  </button>
+  <button class="card" data-c="economia" data-t="Os atravessadores do dinheiro público" data-d="Uma série fictícia sobre intermediários em repasses de verbas. Aqui, a demonstração mostraria o fluxo do dinheiro em gráficos e o posicionamento de cada envolvido.">
+   <div class="img"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="#1c1411"/><defs><radialGradient id="g3" cx="20%" cy="0" r="90%"><stop offset="0" stop-color="#e0301f" stop-opacity=".7"/><stop offset="1" stop-color="#1c1411" stop-opacity="0"/></radialGradient></defs><rect width="400" height="300" fill="url(#g3)"/><g stroke="#e9e0d1" stroke-opacity=".55" fill="none" stroke-width="1.5"><path d="M60 80h90v70h100v70h90"/><path d="M150 80h120v-30"/></g><g fill="#e9e0d1"><rect x="40" y="62" width="40" height="36"/><rect x="250" y="32" width="40" height="36"/><rect x="330" y="202" width="40" height="36"/></g><g fill="#ff4a38"><circle cx="150" cy="150" r="7"/><circle cx="250" cy="220" r="7"/></g></svg></div>
+   <div class="k mono">Economia · 7 min</div><h3>Os atravessadores do dinheiro público</h3><p>Entre o cofre e a ponta, uma cadeia de intermediários que ninguém contratou de forma clara.</p>
+  </button>
+ </div>
+ <div class="none" id="none">Nenhuma investigação nesta editoria na edição demonstrativa.</div>
+</div></section>
+
+<section class="metodo" id="metodo"><div class="wrap">
+ <div class="sec-h">
+  <div><div class="label mono" style="color:#ff5a50">Método antes do manchete</div><h2 class="t">Os escândalos mudam. O método, não.</h2></div>
+  <p>Rigor não é um detalhe da nossa identidade. É o que separa uma grande reportagem de uma grande comoção.</p>
+ </div>
+ <div class="steps">
+  <div><b class="mono">01</b><h4>Apurar sem pressa</h4><p>Começamos por documentos, não por versões. Cada pista espera confirmação antes de virar texto.</p></div>
+  <div><b class="mono">02</b><h4>Verificar tudo</h4><p>Dados são cruzados com ao menos duas fontes independentes antes de qualquer publicação.</p></div>
+  <div><b class="mono">03</b><h4>Ouvir o outro lado</h4><p>Quem é citado tem espaço e prazo para responder, e a resposta aparece na reportagem.</p></div>
+  <div><b class="mono">04</b><h4>Mostrar o caminho</h4><p>Publicamos como chegamos às conclusões, para que o leitor confira e discorde com base nos fatos.</p></div>
+ </div>
+ <div class="quote"><q>Escândalo é o que acontece. Jornalismo é o que se prova.</q><span class="mono">Princípio editorial Vértice · Demonstração</span></div>
+</div></section>
+
+<section class="bast" id="bastidores"><div class="wrap grid">
+ <div>
+  <div class="label mono">Bastidores / Arquivo · Dentro da apuração</div>
+  <h2 class="t">Você lê a reportagem. Nós mostramos o caminho.</h2>
+  <p class="tx">Transparência também é jornalismo. Cada série traz o inventário do que foi analisado, quem foi ouvido e quanto tempo levou, para que a conclusão possa ser conferida.</p>
+  <button class="btn red" data-lerinv>Ler a investigação completa</button>
+ </div>
+ <div class="nums">
+  <div><b>1.248</b><span class="mono">Documentos</span></div>
+  <div><b>27</b><span class="mono">Fontes ouvidas</span></div>
+  <div><b>05</b><span class="mono">Meses de apuração</span></div>
+  <small class="mono">Números ilustrativos da série demonstrativa</small>
+ </div>
+</div></section>
+
+<section class="news"><div class="wrap">
+ <div><div class="label mono">Newsletter / Edição de sexta</div><h2 class="t">A informação que não cabe no seu feed.</h2></div>
+ <div>
+  <form id="nf" novalidate><input type="email" id="em" placeholder="seu@email.com" aria-label="E-mail" autocomplete="off"><button class="btn red" type="submit">Testar inscrição</button></form>
+  <div class="ok" id="ok">Inscrição simulada com sucesso. Nada foi salvo ou enviado.</div>
+  <div class="note mono">Demonstração local · nenhum e-mail será salvo ou enviado</div>
+ </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+ <div class="top">
+  <div><h5>Jornalismo independente para uma sociedade que merece saber.</h5>
+  <ul class="mono"><li><a href="#investigacoes">Investigações</a></li><li><a href="#metodo">Nosso método</a></li><li><a href="#bastidores">Bastidores</a></li><li><a href="#top">Topo</a></li></ul></div>
+  <button class="btn" style="color:#fff;border-color:#fff" data-pista>Canal de fontes</button>
+ </div>
+ <div class="fine mono"><span>© 2026 Vértice · Projeto conceitual</span><span>Reportagens, marcas, dados e pessoas são fictícios.</span></div>
+</div></footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="box">
+ <button class="ico x" id="mx" aria-label="Fechar">✕</button>
+ <div class="mono" style="color:var(--red)" id="mk">Demonstração</div>
+ <h3 id="mt"></h3>
+ <div id="mb"></div>
+</div></div>
+
+<script>
+(function(){
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var modal=$('#modal'),mt=$('#mt'),mb=$('#mb'),mk=$('#mk'),last=null;
+function open(k,t,html){last=document.activeElement;mk.textContent=k;mt.textContent=t;mb.innerHTML=html;modal.classList.add('on');var x=$('#mx');x.focus()}
+function close(){modal.classList.remove('on');if(last)last.focus()}
+$('#mx').onclick=close;modal.addEventListener('click',function(e){if(e.target===modal)close()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+var demoNote='<p class="mono" style="font-size:10px;color:var(--mut)">Demonstração local · nada é enviado ou salvo</p>';
+function pista(){open('Canal de fontes','Envie uma pista','<p>Em um site real, este canal teria envio criptografado e proteção de fonte. Aqui é só uma simulação.</p><label class="mono" style="font-size:11px" for="pt">Sua pista (não será enviada)</label><input type="text" id="pt" placeholder="Escreva algo para testar" autocomplete="off"><button class="btn red sm" id="pk">Testar envio</button><div class="ok" id="pok">Simulação concluída. Nada foi enviado nem salvo.</div>'+demoNote);
+ $('#pk').onclick=function(){$('#pt').value='';$('#pok').style.display='block'}}
+$$('[data-pista]').forEach(function(b){b.onclick=pista});
+$$('[data-lerinv]').forEach(function(b){b.onclick=function(){open('Série demonstrativa','Contratos que nasceram sem destino','<p>Aqui o leitor abriria a reportagem completa, com documentos anexos, linha do tempo e o contraditório de cada parte.</p>'+demoNote)}});
+var cards=$$('.card'),chips=$$('.chip'),none=$('#none');
+function filtro(f){var n=0;chips.forEach(function(c){c.setAttribute('aria-pressed',c.dataset.f===f?'true':'false')});
+ cards.forEach(function(c){var show=f==='todas'||c.dataset.c===f;c.classList.toggle('hide',!show);if(show)n++});none.style.display=n?'none':'block'}
+chips.forEach(function(c){c.onclick=function(){filtro(c.dataset.f)}});
+$$('.pauta a').forEach(function(a){a.addEventListener('click',function(){filtro(a.dataset.f)})});
+cards.forEach(function(c){c.onclick=function(){open('Investigação · demonstração',c.dataset.t,'<p>'+c.dataset.d+'</p>'+demoNote)}});
+function busca(){open('Arquivo aberto','Buscar no arquivo','<label class="mono" style="font-size:11px" for="q">Termo</label><input type="text" id="q" placeholder="ex.: contratos" autocomplete="off"><div id="res" style="font-size:15px;color:#3a352f"></div>'+demoNote);
+ var q=$('#q'),res=$('#res');function upd(){var v=q.value.trim().toLowerCase(),h=cards.filter(function(c){return !v||c.dataset.t.toLowerCase().indexOf(v)>-1});res.innerHTML=h.length?h.map(function(c){return '• '+c.dataset.t}).join('<br>'):'Nenhum resultado na edição demonstrativa.'}
+ q.oninput=upd;upd();q.focus()}
+$('#busca').onclick=busca;$('#busca2').onclick=busca;
+$('#nf').addEventListener('submit',function(e){e.preventDefault();var v=$('#em').value.trim(),ok=$('#ok');
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){ok.textContent='Digite um e-mail válido para testar.';ok.style.display='block';return}
+ $('#em').value='';ok.textContent='Inscrição simulada com sucesso. Nada foi salvo ou enviado.';ok.style.display='block'});
+})();
+</script>
+</body>
+</html>
