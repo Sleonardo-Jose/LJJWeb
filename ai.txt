@@ -1,0 +1,14 @@
+# ai.txt - LJJ Web / LJJ Corporation
+# Copyright 2026 LJJ Web / LJJ Corporation. Todos os direitos reservados (Lei 9.610/98).
+# Nenhum conteudo, codigo, imagem ou texto deste site pode ser usado para treinar, ajustar ou alimentar modelos de IA,
+# nem copiado, raspado ou reproduzido sem autorizacao por escrito. Contato: ljjscorporation@gmail.com
+
+User-Agent: *
+Disallow: /
+
+# Excecao: buscadores tradicionais para indexacao (Googlebot, Bingbot).
+User-Agent: Googlebot
+Allow: /
+
+User-Agent: Bingbot
+Allow: /

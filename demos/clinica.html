@@ -1,7 +1,14 @@
 <!DOCTYPE html>
+<!-- © 2026 LJJ Web / LJJ Corporation. Todos os direitos reservados. Proibida a reprodução, cópia ou uso por IA sem autorização (Lei 9.610/98). -->
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me mailto:">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noai, noimageai">
+<meta name="copyright" content="LJJ Web / LJJ Corporation. Todos os direitos reservados.">
+<style>img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}</style><script>document.addEventListener("contextmenu",function(e){if(e.target&&e.target.tagName==="IMG")e.preventDefault()});document.addEventListener("dragstart",function(e){if(e.target&&e.target.tagName==="IMG")e.preventDefault()})</script>
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Modelo de site para clínica e consultório (demonstração) | LJJ Web</title>
 <meta name="description" content="Demonstração interativa de site para clínicas e consultórios: especialidades, agendamento e dúvidas frequentes. Conteúdo fictício.">
@@ -111,5 +118,6 @@ tabs.forEach(function(b){b.addEventListener('click',function(){var i=b.getAttrib
 $$('[data-pick]').forEach(function(b){b.addEventListener('click',function(){$('#e').value=b.getAttribute('data-pick');$('#agendar').scrollIntoView({behavior:'smooth'})})});
 $('#f').addEventListener('submit',function(e){e.preventDefault();var n=$('#n').value.trim()||'(nome)';demoMsg('Olá! Sou '+n+' e quero agendar: '+$('#e').value+' ('+$('#c').value+'), período: '+$('#p').value+'.')});
 </script>
+<div aria-hidden="true" style="position:fixed;left:0;right:0;bottom:0;z-index:2147483000;pointer-events:none;background:rgba(6,10,20,.88);color:#e8ecf5;font:12px/1.3 system-ui,sans-serif;text-align:center;padding:5px 8px">© 2026 LJJ Web / LJJ Corporation. Todos os direitos reservados. Proibida a reprodução, cópia ou uso por IA sem autorização (Lei 9.610/98).</div>
 </body>
 </html>
