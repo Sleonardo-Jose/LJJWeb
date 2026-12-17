@@ -1,23 +1,11 @@
 # Copyright 2026 LJJ Web / LJJ Corporation. Todos os direitos reservados.
 # Proibido o uso do conteudo para treinar IA ou copiar o site (veja termos.html e ai.txt).
-# Buscadores (Googlebot, Bingbot, DuckDuckBot, Applebot) e previews de links continuam liberados.
+# Buscadores (Googlebot, Bingbot, DuckDuckBot, Applebot), busca de IA (OAI-SearchBot, PerplexityBot, Claude-SearchBot) e pedidos do usuario (ChatGPT-User, Perplexity-User, Claude-User) continuam liberados.
 
 User-agent: GPTBot
 Disallow: /
 
-User-agent: ChatGPT-User
-Disallow: /
-
-User-agent: OAI-SearchBot
-Disallow: /
-
 User-agent: ClaudeBot
-Disallow: /
-
-User-agent: Claude-SearchBot
-Disallow: /
-
-User-agent: Claude-User
 Disallow: /
 
 User-agent: anthropic-ai
@@ -32,12 +20,6 @@ Disallow: /
 User-agent: Google-CloudVertexBot
 Disallow: /
 
-User-agent: PerplexityBot
-Disallow: /
-
-User-agent: Perplexity-User
-Disallow: /
-
 User-agent: CCBot
 Disallow: /
 
@@ -48,9 +30,6 @@ User-agent: Applebot-Extended
 Disallow: /
 
 User-agent: Meta-ExternalAgent
-Disallow: /
-
-User-agent: Meta-ExternalFetcher
 Disallow: /
 
 User-agent: FacebookBot
@@ -78,12 +57,6 @@ User-agent: omgili
 Disallow: /
 
 User-agent: YouBot
-Disallow: /
-
-User-agent: MistralAI-User
-Disallow: /
-
-User-agent: DuckAssistBot
 Disallow: /
 
 User-agent: PetalBot
