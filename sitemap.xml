@@ -21,6 +21,36 @@
     <priority>0.3</priority>
   </url>
   <url>
+    <loc>https://ljjweb.netlify.app/ljj-prazo.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ljjweb.netlify.app/ljj-garantia.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ljjweb.netlify.app/ljj-rotina.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ljjweb.netlify.app/demo-prazo.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ljjweb.netlify.app/demo-garantia.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ljjweb.netlify.app/demo-rotina.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ljjweb.netlify.app/lojaprodutos.html</loc>
     <lastmod>2026-12-17</lastmod>
     <priority>0.6</priority>
