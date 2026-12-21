@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<!-- © 2026 LJJ Web / LJJ Corporation. Todos os direitos reservados. Proibida a reprodução, cópia ou uso por IA sem autorização (Lei 9.610/98). -->
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me mailto:">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noai, noimageai">
+<meta name="copyright" content="LJJ Web / LJJ Corporation. Todos os direitos reservados.">
+<style>img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}</style><script>document.addEventListener("contextmenu",function(e){if(e.target&&e.target.tagName==="IMG")e.preventDefault()});document.addEventListener("dragstart",function(e){if(e.target&&e.target.tagName==="IMG")e.preventDefault()})</script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demonstração do SENTINELA 360 | LJJ Web</title>
+<meta name="description" content="Demonstração navegável do SENTINELA 360, painel de inteligência empresarial com IA. Todos os dados são fictícios.">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#060a14">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://ljjweb.netlify.app/sentinela-360/demo/">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<style>
+*{box-sizing:border-box;margin:0}
+:root{--bg:#060a14;--card:#0d1424;--ln:#1e293b;--az:#7db4ff;--az2:#3b82f6;--vio:#a78bfa;--am:#fbbf24;--vd:#34d399;--rd:#f87171;--ink:#f8fafc;--tx:#cbd5e1;--mut:#94a3b8}
+html,body{overflow-x:hidden}
+body{background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--az)}
+.aviso{background:#3b2a05;color:var(--am);text-align:center;padding:8px 12px;font-size:13px;font-weight:600;position:sticky;top:0;z-index:50;border-bottom:1px solid #6b4e0a}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-bottom:1px solid var(--ln);flex-wrap:wrap}
+.top b{color:var(--ink);font-size:18px}.top b span{color:var(--az)}
+.top small{color:var(--mut)}
+nav.abas{display:flex;gap:6px;padding:10px 12px;overflow-x:auto;border-bottom:1px solid var(--ln);-webkit-overflow-scrolling:touch}
+nav.abas button{flex:none;background:var(--card);color:var(--tx);border:1px solid var(--ln);border-radius:999px;padding:9px 14px;font:inherit;font-size:14px;cursor:pointer;min-height:40px}
+nav.abas button[aria-selected=true]{background:var(--az2);color:#fff;border-color:var(--az2)}
+main{max-width:1100px;margin:0 auto;padding:16px 14px 110px}
+section.tela{display:none}section.tela.on{display:block}
+h1{color:var(--ink);font-size:22px;margin-bottom:4px}
+.sub{color:var(--mut);font-size:14px;margin-bottom:14px}
+.fic{display:inline-block;background:#3b2a05;color:var(--am);border:1px solid #6b4e0a;border-radius:6px;padding:3px 9px;font-size:12px;font-weight:700;margin-bottom:12px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:14px;min-width:0}
+.card h2{font-size:15px;color:var(--ink);margin-bottom:8px}
+.kpi small{color:var(--mut);font-size:13px}.kpi b{display:block;color:var(--ink);font-size:24px;margin-top:2px}
+.bars{display:flex;align-items:flex-end;gap:8px;height:130px;margin-top:6px}
+.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px;height:100%;font-size:11px;color:var(--mut)}
+.bars i{display:block;width:100%;border-radius:4px 4px 0 0;background:linear-gradient(var(--az),var(--az2))}
+.bars i.d{background:linear-gradient(var(--vio),#6d28d9)}
+.leg{font-size:12px;color:var(--mut);margin-top:8px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th,.tbl td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--ln);vertical-align:top}
+.tbl th{color:var(--mut);font-weight:600;font-size:12px}
+.scroll{overflow-x:auto}
+.tag{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700}
+.alta{background:#3a1212;color:var(--rd)}.media{background:#3b2a05;color:var(--am)}.baixa{background:#06301f;color:var(--vd)}
+.btn{background:var(--az2);color:#fff;border:0;border-radius:8px;padding:9px 14px;font:inherit;font-size:14px;cursor:pointer;min-height:40px}
+.btn.s{background:var(--card);border:1px solid var(--ln);color:var(--tx)}
+.ev{display:none;background:#0a1020;border:1px dashed var(--ln);border-radius:8px;padding:10px;margin-top:8px;font-size:13px}
+.ev.on{display:block}
+.prog{height:10px;background:var(--ln);border-radius:6px;overflow:hidden;margin:4px 0 10px}.prog i{display:block;height:100%;background:var(--az2)}
+.nota{font-size:13px;color:var(--mut);margin-top:10px}
+.chat{display:flex;flex-direction:column;gap:8px;max-height:46vh;min-height:140px;overflow-y:auto;margin-bottom:10px}
+.m{max-width:92%;padding:9px 12px;border-radius:12px;font-size:14px}
+.m.u{align-self:flex-end;background:var(--az2);color:#fff}.m.b{align-self:flex-start;background:#111b30;border:1px solid var(--ln)}
+.sug{display:flex;flex-wrap:wrap;gap:8px}
+.cta{margin-top:18px;text-align:center}
+.cta a{display:inline-block;background:var(--az2);color:#fff;text-decoration:none;border-radius:10px;padding:12px 18px;font-weight:700}
+@media(max-width:560px){.tbl{font-size:13px}.kpi b{font-size:21px}}
+</style>
+</head>
+<body>
+<div class="aviso">DEMONSTRAÇÃO, DADOS FICTÍCIOS · nada aqui é de empresa ou cliente real</div>
+<div class="top"><div><b>SENTINELA <span>360</span></b><br><small>Sua empresa sob inteligência contínua. · v.1.0 demo</small></div><a href="/sentinela-360.html">&larr; Voltar à página</a></div>
+<nav class="abas" role="tablist" aria-label="Telas da demonstração">
+<button role="tab" aria-selected="true" data-t="geral">Visão geral</button>
+<button role="tab" aria-selected="false" data-t="fin">Financeiro</button>
+<button role="tab" aria-selected="false" data-t="comp">Compras</button>
+<button role="tab" aria-selected="false" data-t="est">Estoque</button>
+<button role="tab" aria-selected="false" data-t="oco">Ocorrências</button>
+<button role="tab" aria-selected="false" data-t="chat">Perguntar ao Sentinela</button>
+</nav>
+<main>
+
+<section class="tela on" id="t-geral">
+<span class="fic">Demonstração, dados fictícios</span>
+<h1>Visão geral da empresa</h1><p class="sub">Empresa fictícia: "Grupo Empresarial Demo".</p>
+<div class="grid">
+<div class="card kpi"><small>Oportunidades identificadas</small><b>12</b></div>
+<div class="card kpi"><small>Riscos ativos</small><b>5</b></div>
+<div class="card kpi"><small>Desperdícios potenciais</small><b>R$ 48 mil</b></div>
+<div class="card kpi"><small>Saúde geral (0 a 100)</small><b>87</b></div>
+</div>
+<div class="grid">
+<div class="card"><h2>Evolução financeira (fictícia)</h2>
+<div class="bars" role="img" aria-label="Receita e despesas fictícias em 6 meses">
+<div><span><i style="height:70px"></i><i class="d" style="height:50px"></i></span>Jan</div>
+<div><span><i style="height:78px"></i><i class="d" style="height:54px"></i></span>Fev</div>
+<div><span><i style="height:74px"></i><i class="d" style="height:60px"></i></span>Mar</div>
+<div><span><i style="height:88px"></i><i class="d" style="height:62px"></i></span>Abr</div>
+<div><span><i style="height:94px"></i><i class="d" style="height:64px"></i></span>Mai</div>
+<div><span><i style="height:100px"></i><i class="d" style="height:66px"></i></span>Jun</div></div>
+<p class="leg">Azul: receita · Roxo: despesas · valores ilustrativos</p></div>
+<div class="card"><h2>O que o SENTINELA descobriu</h2>
+<ul style="padding-left:18px;font-size:14px"><li>Possíveis pagamentos duplicados (Financeiro)</li><li>Estoque parado há meses (Estoque)</li><li>Fornecedor com preço fora do histórico (Compras)</li><li>Aprovação de compras lenta (Processos)</li></ul>
+<p class="nota">Cada item tem evidência, nível de confiança e aprovação humana. Veja nas outras abas.</p></div>
+</div>
+</section>
+
+<section class="tela" id="t-fin">
+<span class="fic">Demonstração, dados fictícios</span>
+<h1>Auditoria financeira</h1><p class="sub">Agente Financeiro: cruza pagamentos, notas e contratos.</p>
+<div class="card scroll"><table class="tbl"><tr><th>Descoberta</th><th>Impacto estimado</th><th>Criticidade</th><th>Confiança</th><th></th></tr>
+<tr><td>Possível pagamento duplicado (Fornecedor A)</td><td>R$ 6.200</td><td><span class="tag alta">Alta</span></td><td>Alta</td><td><button class="btn s" data-ev="e1">Investigar</button></td></tr>
+<tr><td>Despesa fora do padrão (Filial 2)</td><td>R$ 3.800</td><td><span class="tag media">Média</span></td><td>Média</td><td><button class="btn s" data-ev="e2">Investigar</button></td></tr>
+<tr><td>Tarifa recorrente sem contrato</td><td>R$ 900</td><td><span class="tag baixa">Baixa</span></td><td>Média</td><td><button class="btn s" data-ev="e3">Investigar</button></td></tr></table>
+<div class="ev" id="e1"><b>Evidência (fictícia):</b> dois lançamentos com mesmo valor e mesma nota em datas diferentes. <b>Fato:</b> valores iguais. <b>Hipótese:</b> pagamento em duplicidade. Ação sugerida: conferir com o financeiro (requer aprovação humana).</div>
+<div class="ev" id="e2"><b>Evidência (fictícia):</b> gasto 40% acima da média das outras filiais no mesmo item. <b>Hipótese:</b> compra emergencial. Ação: pedir justificativa.</div>
+<div class="ev" id="e3"><b>Evidência (fictícia):</b> cobrança mensal sem contrato cadastrado. <b>Hipótese:</b> serviço esquecido. Ação: validar com o responsável.</div></div>
+</section>
+
+<section class="tela" id="t-comp">
+<span class="fic">Demonstração, dados fictícios</span>
+<h1>Compras e fornecedores</h1><p class="sub">Agente de Compras: compara preços e prazos com o histórico.</p>
+<div class="card scroll"><table class="tbl"><tr><th>Fornecedor (fictício)</th><th>Item</th><th>Variação vs. histórico</th><th>Entrega no prazo</th></tr>
+<tr><td>Fornecedor A</td><td>Embalagens</td><td><span class="tag alta">+18%</span></td><td>92%</td></tr>
+<tr><td>Fornecedor B</td><td>Insumos</td><td><span class="tag baixa">-3%</span></td><td>97%</td></tr>
+<tr><td>Fornecedor C</td><td>Material de limpeza</td><td><span class="tag media">+7%</span></td><td>84%</td></tr></table></div>
+<div class="card" style="margin-top:12px"><h2>Aprovação de compras</h2><p class="sub">Tempo médio (fictício): 5 dias</p><div class="prog"><i style="width:70%"></i></div><p class="nota">Gargalo apontado: pedidos parados na segunda etapa de aprovação.</p></div>
+</section>
+
+<section class="tela" id="t-est">
+<span class="fic">Demonstração, dados fictícios</span>
+<h1>Estoque e patrimônio</h1><p class="sub">Agente de Estoque: giro, itens parados e divergências.</p>
+<div class="grid">
+<div class="card kpi"><small>Itens parados há 90+ dias</small><b>38</b></div>
+<div class="card kpi"><small>Divergências de inventário</small><b>7</b></div>
+<div class="card kpi"><small>Giro médio</small><b>4,2x</b></div></div>
+<div class="card"><h2>Estoque por filial (fictício)</h2>
+<p>Filial Centro</p><div class="prog"><i style="width:82%"></i></div>
+<p>Filial Norte</p><div class="prog"><i style="width:55%"></i></div>
+<p>Filial Sul</p><div class="prog"><i style="width:68%"></i></div>
+<p class="nota">Barra = nível em relação ao ideal. Dados ilustrativos.</p></div>
+</section>
+
+<section class="tela" id="t-oco">
+<span class="fic">Demonstração, dados fictícios</span>
+<h1>Central de ocorrências</h1><p class="sub">Alertas com responsável e acompanhamento do resultado.</p>
+<div class="card scroll"><table class="tbl" id="occ"><tr><th>Ocorrência</th><th>Área</th><th>Criticidade</th><th>Status</th></tr>
+<tr><td>Pagamento possivelmente duplicado</td><td>Financeiro</td><td><span class="tag alta">Alta</span></td><td class="st">Aguardando aprovação</td></tr>
+<tr><td>Estoque parado na Filial Norte</td><td>Estoque</td><td><span class="tag media">Média</span></td><td class="st">Em análise</td></tr>
+<tr><td>Contrato próximo do vencimento</td><td>Contratos</td><td><span class="tag media">Média</span></td><td class="st">Em análise</td></tr></table>
+<p class="nota">Ações críticas só seguem com aprovação humana.</p>
+<button class="btn" id="apr">Simular aprovação da primeira ocorrência</button></div>
+</section>
+
+<section class="tela" id="t-chat">
+<span class="fic">Demonstração, dados fictícios</span>
+<h1>Perguntar ao Sentinela</h1><p class="sub">Respostas pré-definidas, só para mostrar a ideia. Não é uma IA real nesta página.</p>
+<div class="card"><div class="chat" id="log"><div class="m b">Olá! Escolha uma pergunta abaixo. Os dados são fictícios.</div></div>
+<div class="sug" id="sug"></div></div>
+</section>
+
+<div class="cta"><a href="/sentinela-360.html">Gostou? Peça uma apresentação do SENTINELA 360</a></div>
+</main>
+<script>
+(function(){
+var tabs=document.querySelectorAll('nav.abas button');
+function show(t){tabs.forEach(function(b){b.setAttribute('aria-selected',b.dataset.t===t)});document.querySelectorAll('section.tela').forEach(function(s){s.classList.toggle('on',s.id==='t-'+t)});window.scrollTo(0,0)}
+tabs.forEach(function(b){b.onclick=function(){show(b.dataset.t)}});
+document.querySelectorAll('[data-ev]').forEach(function(b){b.onclick=function(){document.getElementById(b.dataset.ev).classList.toggle('on')}});
+document.getElementById('apr').onclick=function(){var s=document.querySelector('#occ .st');s.textContent='Aprovada (simulação)';this.disabled=true;this.textContent='Aprovação simulada'};
+var QA=[["Quais os maiores riscos hoje?","Na demonstração: possível pagamento duplicado (criticidade alta), estoque parado na Filial Norte e contrato perto do vencimento. Cada um tem evidência e aguarda aprovação humana."],
+["Como estão as compras?","Dados fictícios: o Fornecedor A está 18% acima do histórico e a aprovação de compras leva em média 5 dias, com gargalo na segunda etapa."],
+["Onde há estoque parado?","Dados fictícios: 38 itens estão parados há mais de 90 dias, concentrados na Filial Norte."],
+["O que é fato e o que é hipótese?","Fato é o que os dados mostram (ex.: dois lançamentos iguais). Hipótese é a explicação possível (ex.: duplicidade). O SENTINELA separa os dois e informa o nível de confiança."],
+["Você substitui o meu ERP?","Não. O SENTINELA 360 trabalha junto com os sistemas que a empresa já usa e traz uma visão integrada."]];
+var log=document.getElementById('log'),sug=document.getElementById('sug');
+function add(c,t){var d=document.createElement('div');d.className='m '+c;d.textContent=t;log.appendChild(d);log.scrollTop=log.scrollHeight}
+QA.forEach(function(q){var b=document.createElement('button');b.className='btn s';b.textContent=q[0];b.onclick=function(){add('u',q[0]);setTimeout(function(){add('b',q[1])},350)};sug.appendChild(b)});
+})();
+</script>
+</body>
+</html>
