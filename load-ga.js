@@ -52,6 +52,7 @@
 
     // Carregar Google Analytics
     function loadGA() {
+        if (window.google_analytics_loaded) { return; }
         if (!hasAnalyticsConsent()) {
             return;
         }
