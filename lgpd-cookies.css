@@ -1,0 +1,352 @@
+/* LGPD Cookies Banner Styles */
+/* Estilos para o banner de consentimento de cookies conforme LGPD */
+
+.lgpd-banner {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(0, 0, 0, 0.95);
+    color: #fff;
+    padding: 20px;
+    z-index: 2147483647;
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.3);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.lgpd-banner[hidden] {
+    display: none !important;
+}
+
+.lgpd-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+@media (min-width: 768px) {
+    .lgpd-content {
+        flex-direction: row;
+        align-items: center;
+        gap: 20px;
+    }
+    
+    .lgpd-content h3 {
+        flex-shrink: 0;
+    }
+    
+    .lgpd-content p {
+        flex: 1;
+        min-width: 0;
+    }
+}
+
+.lgpd-content h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #fff;
+}
+
+.lgpd-content p {
+    margin: 0;
+    color: #e0e0e0;
+}
+
+.lgpd-content a {
+    color: #4da6ff;
+    text-decoration: underline;
+}
+
+.lgpd-content a:hover {
+    color: #6db9ff;
+}
+
+.lgpd-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.lgpd-btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.lgpd-btn.accept {
+    background: #4da6ff;
+    color: #fff;
+}
+
+.lgpd-btn.accept:hover {
+    background: #6db9ff;
+}
+
+.lgpd-btn.reject {
+    background: transparent;
+    color: #e0e0e0;
+    border: 1px solid #666;
+}
+
+.lgpd-btn.reject:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: #888;
+}
+
+.lgpd-btn.customize {
+    background: transparent;
+    color: #e0e0e0;
+    border: 1px solid #666;
+}
+
+.lgpd-btn.customize:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: #888;
+}
+
+.lgpd-required {
+    font-size: 12px !important;
+    color: #888 !important;
+    font-style: italic;
+    margin: 5px 0 0 0;
+}
+
+.lgpd-close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: transparent;
+    border: none;
+    color: #888;
+    font-size: 24px;
+    cursor: pointer;
+    padding: 5px 10px;
+    line-height: 1;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+}
+
+.lgpd-close:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+}
+
+/* Modal de Personalização */
+.lgpd-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 2147483647;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.lgpd-modal[hidden] {
+    display: none !important;
+}
+
+.lgpd-modal-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(4px);
+}
+
+.lgpd-modal-content {
+    position: relative;
+    background: #1a1a2e;
+    color: #fff;
+    border-radius: 12px;
+    padding: 25px;
+    max-width: 500px;
+    width: 100%;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    border: 1px solid #333;
+}
+
+.lgpd-modal-content h3 {
+    margin: 0 0 15px 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: #fff;
+}
+
+.lgpd-modal-content p {
+    color: #e0e0e0;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0 0 20px 0;
+}
+
+.lgpd-modal-link {
+    display: block;
+    text-align: center;
+    color: #4da6ff;
+    text-decoration: none;
+    font-size: 13px;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #333;
+}
+
+.lgpd-modal-link:hover {
+    color: #6db9ff;
+    text-decoration: underline;
+}
+
+.lgpd-cookie-category {
+    margin-bottom: 20px;
+}
+
+.lgpd-category-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.lgpd-category-header h4 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 500;
+    color: #fff;
+}
+
+.lgpd-badge {
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+}
+
+.lgpd-badge.required {
+    background: #ff444420;
+    color: #ff6b6b;
+}
+
+.lgpd-toggle {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 15px;
+    background: #16213e;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+    margin-top: 10px;
+}
+
+.lgpd-toggle:hover {
+    background: #1f2b4d;
+}
+
+.lgpd-toggle.disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+    background: #0f1419;
+}
+
+.lgpd-toggle input[type="checkbox"] {
+    display: none;
+}
+
+.lgpd-switch {
+    position: relative;
+    display: inline-block;
+    width: 44px;
+    height: 24px;
+    border-radius: 12px;
+    background: #444;
+    transition: background 0.3s ease;
+}
+
+.lgpd-switch::before {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #ccc;
+    transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.lgpd-toggle input[type="checkbox"]:checked + .lgpd-switch::before,
+.lgpd-toggle.disabled .lgpd-switch::before {
+    transform: translateX(20px);
+    background: #fff;
+}
+
+.lgpd-toggle input[type="checkbox"]:checked + .lgpd-switch {
+    background: #4da6ff;
+}
+
+.lgpd-toggle.disabled .lgpd-switch {
+    background: #555;
+}
+
+.lgpd-modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #333;
+}
+
+.lgpd-modal-actions .lgpd-btn {
+    flex: 1;
+}
+
+/* Accessibility */
+.lgpd-btn:focus,
+.lgpd-close:focus,
+.lgpd-toggle:focus {
+    outline: 2px solid #4da6ff;
+    outline-offset: 2px;
+}
+
+.lgpd-btn:focus:not(:focus-visible),
+.lgpd-close:focus:not(:focus-visible),
+.lgpd-toggle:focus:not(:focus-visible) {
+    outline: none;
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+    .lgpd-banner {
+        padding: 15px;
+    }
+    
+    .lgpd-content {
+        flex-direction: column !important;
+        align-items: stretch;
+    }
+    
+    .lgpd-buttons {
+        flex-direction: column;
+    }
+    
+    .lgpd-btn {
+        width: 100%;
+    }
+    
+    .lgpd-modal-content {
+        margin: 0 10px;
+    }
+}
