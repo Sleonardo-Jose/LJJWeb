@@ -92,13 +92,7 @@
     // Verificar novamente após 2 segundos (caso o consentimento tenha sido dado recentemente)
     setTimeout(loadGA, 2000);
     
-    // Observar mudanças no cookie de consentimento
-    const observer = new MutationObserver(function() {
-        loadGA();
-    });
-    
-    observer.observe(document.cookie, { subtree: false });
-    
+    // Verificar periodicamente (o aceite pode ocorrer sem recarregar a pagina)
     // Also check periodically
     setInterval(loadGA, 10000);
 })();
